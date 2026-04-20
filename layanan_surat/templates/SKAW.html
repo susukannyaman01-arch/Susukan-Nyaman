@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Surat Keterangan Ahli Waris</title>
+    <style>
+        @page {
+            size: F4;
+            margin: 8mm 20mm 15mm 20mm;
+        }
+        
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+            font-size: 12pt;
+            line-height: 1.4;
+        }
+        
+        .kop {
+            text-align: center;
+            margin-bottom: 10px;
+            margin-top: 0;
+        }
+        
+        .kop-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            width: 65px;
+            height: auto;
+        }
+        
+        .kop-text h1 {
+            font-size: 12pt;
+            margin: 0;
+        }
+        
+        .kop-text h2 {
+            font-size: 14pt;
+            margin: 2px 0;
+        }
+        
+        .kop-text p {
+            margin: 1px 0;
+            font-size: 9pt;
+        }
+        
+        .garis {
+            border-bottom: 2px solid black;
+            margin: 5px 0;
+        }
+        
+        .judul {
+            text-align: center;
+            font-size: 14pt;
+            font-weight: bold;
+            margin: 15px 0 8px 0;
+            text-decoration: underline;
+        }
+        
+        .nomor {
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 11pt;
+        }
+        
+        .isi {
+            margin-top: 10px;
+            text-align: justify;
+        }
+        
+        /* TTD - RATA KANAN SEPERTI SURAT RESMI, SPASI PAS */
+        .ttd {
+            margin-top: 40px;
+            width: 35%;
+            margin-left: 65%;
+            text-align: left;
+        }
+        
+        .ttd-tanggal {
+            margin-bottom: 20px;
+        }
+        
+        .ttd-jabatan {
+            margin-top: 25px;
+            margin-bottom: 85px; /* Ditambah 80px untuk spasi tanda tangan */
+        }
+        
+        .ttd-nama {
+            margin-top: 5px;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+        
+        /* TABEL DATA DIRI */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 8px 0;
+        }
+        
+        .data-table tr {
+            vertical-align: top;
+        }
+        
+        .data-table td {
+            padding: 4px 0;
+            border: none;
+        }
+        
+        .label-col {
+            width: 200px;
+            text-align: left;
+            vertical-align: top;
+        }
+        
+        .value-col {
+            text-align: left;
+            vertical-align: top;
+        }
+        
+        .waris-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        
+        .waris-table th, .waris-table td {
+            border: 1px solid black;
+            padding: 6px;
+            text-align: left;
+            font-size: 10pt;
+        }
+        
+        .waris-table th {
+            background: #f0f0f0;
+            text-align: center;
+        }
+        
+        @media print {
+            body {
+                margin: 0;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="kop">
+        <div class="kop-container">
+            <img src="logo-desa.png" alt="Logo Desa Susukan" class="logo">
+            <div class="kop-text">
+                <h1>PEMERINTAH KABUPATEN CIREBON</h1>
+                <h2>KECAMATAN SUSUKAN</h2>
+                <h2>DESA SUSUKAN</h2>
+                <p>Jl. Ki Bagus Rangin No.01 | Email: susukanyaman01@gmail.com | Kode Pos 45166</p>
+            </div>
+        </div>
+    </div>
+    <div class="garis"></div>
+
+    <div class="judul">SURAT KETERANGAN AHLI WARIS</div>
+    <div class="nomor">Nomor : 400.10.2.2/{nomor_surat} -TUM</div>
+
+    <div class="isi">
+        <p>Yang bertandatangan dibawah ini Kuwu Susukan Kecamatan Susukan Kabupaten Cirebon Provinsi Jawa Barat, dengan ini menerangkan dengan sebenarnya bahwa :</p>
+
+        <table class="data-table">
+            <tr>
+                <td class="label-col">Nama Almarhum/Almarhumah</td>
+                <td class="value-col">: {nama_almarhum_aw}</td>
+            </tr>
+            <tr>
+                <td class="label-col">NIK</td>
+                <td class="value-col">: {nik_almarhum_aw}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Jenis Kelamin</td>
+                <td class="value-col">: {jenis_kelamin_almarhum_aw}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Alamat</td>
+                <td class="value-col">: Dusun {dusun_almarhum_aw} RT.{rt_almarhum_aw} / RW.{rw_almarhum_aw}, Desa {desa_almarhum_aw}, Kecamatan {kecamatan_almarhum_aw}, Kabupaten Cirebon</td>
+            </tr>
+        </table>
+
+        <p>Telah meninggal dunia pada :</p>
+
+        <table class="data-table">
+            <tr>
+                <td class="label-col">Hari</td>
+                <td class="value-col">: {hari_meninggal_aw}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Tanggal</td>
+                <td class="value-col">: {tanggal_meninggal_aw}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Tempat</td>
+                <td class="value-col">: {tempat_meninggal_aw}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Sebab</td>
+                <td class="value-col">: {sebab_meninggal_aw}</td>
+            </tr>
+        </table>
+
+        <p>Mempunyai Ahli Waris sebagai berikut :</p>
+
+        <table class="waris-table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama Ahli Waris</th>
+                    <th>Hubungan Keluarga</th>
+                    <th>Tanggal Lahir</th>
+                    <th>Pekerjaan</th>
+                    <th>Tempat Tinggal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {ahli_waris_rows}
+            </tbody>
+        </table>
+
+        <p>Keterangan ini diberikan untuk keperluan : <strong>{keperluan}</strong></p>
+
+        <p>Demikian Surat Keterangan ini dibuat dengan sebenarnya dan untuk dipergunakan sebagaimana mestinya.</p>
+    </div>
+
+    <!-- TTD RATA KANAN SEPERTI SURAT RESMI, SPASI PAS -->
+    <div class="ttd">
+        <div class="ttd-tanggal">Susukan, {tanggal_surat}</div>
+        <div class="ttd-jabatan">KUWU SUSUKAN</div>
+        <div class="ttd-nama">SAEFUDIN ADIANSYAH, SE</div>
+    </div>
+</body>
+</html>

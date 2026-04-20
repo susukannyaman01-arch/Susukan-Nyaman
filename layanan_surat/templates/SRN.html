@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Surat Rekomendasi Nikah</title>
+    <style>
+        @page {
+            size: F4;
+            margin: 5mm 15mm 10mm 15mm;
+        }
+        
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+            font-size: 10pt;
+            line-height: 1.2;
+        }
+        
+        .kop {
+            text-align: center;
+            margin-bottom: 5px;
+            margin-top: 0;
+        }
+        
+        .kop-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            width: 50px;
+            height: auto;
+        }
+        
+        .kop-text h1 {
+            font-size: 10pt;
+            margin: 0;
+        }
+        
+        .kop-text h2 {
+            font-size: 12pt;
+            margin: 1px 0;
+        }
+        
+        .kop-text p {
+            margin: 1px 0;
+            font-size: 8pt;
+        }
+        
+        .garis {
+            border-bottom: 1.5px solid black;
+            margin: 3px 0;
+        }
+        
+        .judul {
+            text-align: center;
+            font-size: 12pt;
+            font-weight: bold;
+            margin: 8px 0 3px 0;
+            text-decoration: underline;
+        }
+        
+        .nomor {
+            text-align: center;
+            margin-bottom: 3px;
+            font-size: 10pt;
+        }
+        
+        .isi {
+            margin-top: 5px;
+            text-align: justify;
+        }
+        
+        /* TABEL DATA DIRI */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0;
+        }
+        
+        .data-table tr {
+            vertical-align: top;
+        }
+        
+        .data-table td {
+            padding: 1px 0;
+            border: none;
+        }
+        
+        .label-col {
+            width: 160px;
+            text-align: left;
+            vertical-align: top;
+        }
+        
+        .value-col {
+            text-align: left;
+            vertical-align: top;
+        }
+        
+        .subjudul {
+            font-weight: bold;
+            margin: 8px 0 3px 0;
+            font-size: 10pt;
+        }
+        
+        /* TTD - POSISI DI KOLOM KE-3 */
+        .ttd {
+            margin-top: 15px;
+            width: 100%;
+        }
+        
+        .ttd-content {
+            margin-left: 66%;
+            text-align: left;
+        }
+        
+        .ttd-tanggal {
+            margin-bottom: 5px;
+        }
+        
+        .ttd-jabatan {
+            margin-top: 0;
+            margin-bottom: 80px;  /* jarak 80px ke nama */
+            font-weight: bold;
+        }
+        
+        .ttd-nama {
+            margin-top: 0;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+        
+        @media print {
+            body {
+                margin: 0;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="kop">
+        <div class="kop-container">
+            <img src="logo-desa.png" alt="Logo Desa Susukan" class="logo">
+            <div class="kop-text">
+                <h1>PEMERINTAH KABUPATEN CIREBON</h1>
+                <h2>KECAMATAN SUSUKAN</h2>
+                <h2>DESA SUSUKAN</h2>
+                <p>Jl. Ki Bagus Rangin No.01 | Email: susukanyaman01@gmail.com | Kode Pos 45166</p>
+            </div>
+        </div>
+    </div>
+    <div class="garis"></div>
+
+    <div class="judul">SURAT REKOMENDASI NIKAH</div>
+    <div class="nomor">Nomor : 400.10.2.2/{nomor_surat} -TUM</div>
+
+    <div class="isi">
+        <p>Yang bertandatangan dibawah ini Kuwu Susukan Kecamatan Susukan Kabupaten Cirebon Provinsi Jawa Barat, dengan ini menerangkan bahwa :</p>
+
+        <div class="subjudul">I. DATA CALON PRIA</div>
+        <table class="data-table">
+            <tr>
+                <td class="label-col">Nama Lengkap</td>
+                <td class="value-col">: {nama_pria}</td>
+            </tr>
+            <tr>
+                <td class="label-col">NIK</td>
+                <td class="value-col">: {nik_pria}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Tempat, Tanggal Lahir</td>
+                <td class="value-col">: {tempat_lahir_pria}, {tanggal_lahir_pria}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Agama</td>
+                <td class="value-col">: {agama_pria}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Pekerjaan</td>
+                <td class="value-col">: {pekerjaan_pria}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Alamat</td>
+                <td class="value-col">: {alamat_pria}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Status Perkawinan</td>
+                <td class="value-col">: {status_pria}</td>
+            </tr>
+        </table>
+
+        <div class="subjudul">II. DATA CALON WANITA</div>
+        <table class="data-table">
+            <tr>
+                <td class="label-col">Nama Lengkap</td>
+                <td class="value-col">: {nama_wanita}</td>
+            </tr>
+            <tr>
+                <td class="label-col">NIK</td>
+                <td class="value-col">: {nik_wanita}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Tempat, Tanggal Lahir</td>
+                <td class="value-col">: {tempat_lahir_wanita}, {tanggal_lahir_wanita}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Agama</td>
+                <td class="value-col">: {agama_wanita}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Pekerjaan</td>
+                <td class="value-col">: {pekerjaan_wanita}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Alamat</td>
+                <td class="value-col">: {alamat_wanita}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Status Perkawinan</td>
+                <td class="value-col">: {status_wanita}</td>
+            </tr>
+        </table>
+
+        <div class="subjudul">III. DATA WALI NIKAH</div>
+        <table class="data-table">
+            <tr>
+                <td class="label-col">Nama Wali</td>
+                <td class="value-col">: {nama_wali}</td>
+            </tr>
+            <tr>
+                <td class="label-col">NIK</td>
+                <td class="value-col">: {nik_wali}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Hubungan dengan Wanita</td>
+                <td class="value-col">: {hubungan_wali}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Alamat</td>
+                <td class="value-col">: {alamat_wali}</td>
+            </tr>
+        </table>
+
+        <div class="subjudul">IV. DATA MAHAR & PERNIKAHAN</div>
+        <table class="data-table">
+            <tr>
+                <td class="label-col">Mahar (Mas Kawin)</td>
+                <td class="value-col">: {mahar}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Rencana Tanggal Nikah</td>
+                <td class="value-col">: {tanggal_nikah}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Tempat Nikah</td>
+                <td class="value-col">: {tempat_nikah}</td>
+            </tr>
+        </table>
+        <div style="margin-top: 5px;">Demikian surat rekomendasi ini dibuat untuk keperluan : <strong>{keperluan}</strong></div>
+        <div>Kepada pihak KUA dimohon untuk dapat memproses sesuai ketentuan yang berlaku.</div>
+    </div>
+
+    <!-- TTD - POSISI DI KOLOM KE-3 -->
+    <div class="ttd">
+        <div class="ttd-content">
+            <div class="ttd-tanggal">Susukan, {tanggal_surat}</div>
+            <div class="ttd-jabatan">KUWU SUSUKAN</div>
+            <div class="ttd-nama">SAEFUDIN ADIANSYAH, SE</div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Surat Keterangan Penghasilan</title>
+    <style>
+        @page { size: F4; margin: 8mm 20mm 15mm 20mm; }
+        body { font-family: Arial, Helvetica, sans-serif; margin: 0; padding: 0; font-size: 12pt; line-height: 1.4; }
+        .kop { text-align: center; margin-bottom: 10px; margin-top: 0; }
+        .kop-container { display: flex; align-items: center; justify-content: flex-start; gap: 15px; flex-wrap: wrap; }
+        .logo { width: 100px; height: auto; }
+        .kop-text { text-align: center; flex: 1; }
+        .kop-text h1 { font-size: 12pt; margin: 0; }
+        .kop-text h2 { font-size: 14pt; margin: 2px 0; }
+        .kop-text p { margin: 1px 0; font-size: 9pt; }
+        .garis { border-bottom: 2px solid black; margin: 5px 0; }
+        .judul { text-align: center; font-size: 14pt; font-weight: bold; margin: 15px 0 8px 0; text-decoration: underline; }
+        .nomor { text-align: center; margin-bottom: 15px; font-size: 11pt; }
+        .isi { margin-top: 10px; text-align: justify; }
+        .ttd { margin-top: 40px; width: 100%; }
+        .ttd-content { margin-left: 66%; text-align: left; }
+        .ttd-tanggal { margin-bottom: 5px; }
+        .ttd-jabatan { margin-top: 0; margin-bottom: 90px; font-weight: bold; }
+        .ttd-nama { margin-top: 0; font-weight: bold; text-decoration: underline; }
+        
+        /* TABEL UNTUK MERAPIKAN TITIK DUA */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 6px 0;
+        }
+        .data-table tr {
+            vertical-align: top;
+        }
+        .data-table td {
+            padding: 4px 0;
+            border: none;
+        }
+        .label-col {
+            width: 200px;
+            text-align: left;
+            vertical-align: top;
+            white-space: nowrap;
+        }
+        .value-col {
+            text-align: left;
+            vertical-align: top;
+        }
+        
+        @media print { body { margin: 0; padding: 0; } }
+    </style>
+</head>
+<body>
+    <div class="kop">
+        <div class="kop-container">
+            <img src="logo-desa.png" alt="Logo Desa Susukan" class="logo">
+            <div class="kop-text">
+                <h1>PEMERINTAH KABUPATEN CIREBON</h1>
+                <h2>KECAMATAN SUSUKAN</h2>
+                <h2>DESA SUSUKAN</h2>
+                <p>Jl. Ki Bagus Rangin No.01 | Email: susukanyaman01@gmail.com | Kode Pos 45166</p>
+            </div>
+        </div>
+    </div>
+    <div class="garis"></div>
+
+    <div class="judul">SURAT KETERANGAN PENGHASILAN</div>
+    <div class="nomor">Nomor : 400.10.2.2/{nomor_surat} -TUM</div>
+
+    <div class="isi">
+        <p>Yang bertandatangan dibawah ini Kuwu Susukan Kecamatan Susukan Kabupaten Cirebon Provinsi Jawa Barat, dengan ini menerangkan bahwa :</p>
+
+        <!-- DATA DIRI PEMOHON -->
+        <table class="data-table">
+            <tr>
+                <td class="label-col">Nama</td>
+                <td class="value-col">: {nama_pemohon}</td>
+            </tr>
+            <tr>
+                <td class="label-col">NIK</td>
+                <td class="value-col">: {nik}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Tempat, Tanggal Lahir</td>
+                <td class="value-col">: {tempat_lahir_pemohon}, {tanggal_lahir_pemohon}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Jenis Kelamin</td>
+                <td class="value-col">: {jenis_kelamin_pemohon}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Pekerjaan</td>
+                <td class="value-col">: {pekerjaan_pemohon}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Alamat</td>
+                <td class="value-col">: Dusun {dusun} RT.{rt} / RW.{rw}, Desa Susukan, Kecamatan Susukan, Kabupaten Cirebon</td>
+            </tr>
+        </table>
+
+        <p>Orang tersebut diatas memiliki penghasilan sebagai berikut :</p>
+
+        <!-- DATA PENGHASILAN -->
+        <table class="data-table">
+            <tr>
+                <td class="label-col">Penghasilan Per Bulan</td>
+                <td class="value-col">: {penghasilan_perbulan}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Sumber Penghasilan</td>
+                <td class="value-col">: {sumber_penghasilan}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Nama Perusahaan/Usaha</td>
+                <td class="value-col">: {nama_perusahaan}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Lama Bekerja/Berusaha</td>
+                <td class="value-col">: {lama_bekerja}</td>
+            </tr>
+        </table>
+
+        <p>Demikian Surat Keterangan Penghasilan ini dibuat untuk keperluan : <strong>{keperluan_penghasilan}</strong></p>
+        <p>Surat ini dibuat dengan sebenarnya dan untuk dipergunakan sebagaimana mestinya.</p>
+    </div>
+
+    <div class="ttd">
+        <div class="ttd-content">
+            <div class="ttd-tanggal">Susukan, {tanggal_surat}</div>
+            <div class="ttd-jabatan">KUWU SUSUKAN</div>
+            <div class="ttd-nama">SAEFUDIN ADIANSYAH, SE</div>
+        </div>
+    </div>
+</body>
+</html>

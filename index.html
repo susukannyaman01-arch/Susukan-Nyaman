@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>SUSUKAN NYAMAN - Layanan Digital Desa</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0B3D3D">
+  <link rel="apple-touch-icon" href="https://upload.wikimedia.org/wikipedia/commons/4/4e/Seal_of_Cirebon_Regency.png">
+  <style>
+    :root {
+      --primary: #0B3D3D;
+      --primary-dark: #062626;
+      --secondary: #F0F6F6;
+      --accent: #FCCB06;
+      --bg: #ffffff;
+      --text: #2d3436;
+      --card-bg: #ffffff;
+      --shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* --- NAVBAR --- */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #125E5E 100%);
+      padding: 25px 20px;
+      text-align: center;
+      color: white;
+      border-radius: 0 0 35px 35px;
+      box-shadow: 0 15px 35px rgba(11, 61, 61, 0.2);
+      margin-bottom: 30px;
+    }
+
+    .logo-img {
+      max-height: 80px;
+      margin-bottom: 2px;
+      filter: drop-shadow(0 2px 5px rgba(0,0,0,0.2));
+    }
+
+    header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 0px;
+    }
+
+    header p {
+      font-size: 13px;
+      opacity: 0.9;
+      line-height: 1.4;
+    }
+
+    .header-detail {
+      font-size: 15px !important;
+      font-weight: 700;
+      margin-top: 10px;
+      opacity: 1 !important;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      padding-top: 10px;
+      line-height: 1.5;
+      color: var(--accent);
+    }
+
+    .header-subdetail {
+      display: block;
+      font-size: 13px;
+      font-weight: 400;
+      text-transform: none;
+      opacity: 0.9;
+    }
+
+    /* --- ANNOUNCEMENTS --- */
+    .news-section {
+      margin: -20px 20px 25px 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    #news-loading {
+      background: white;
+      padding: 15px;
+      border-radius: 15px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--primary);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    }
+
+    .news-container {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      padding: 15px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      overflow-x: auto;
+      display: flex;
+      gap: 15px;
+      scrollbar-width: none;
+    }
+
+    .news-container::-webkit-scrollbar { display: none; }
+
+    .news-card {
+      min-width: 260px;
+      padding: 15px;
+      background: white;
+      border-radius: 15px;
+      border-left: 5px solid var(--primary);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      cursor: pointer;
+    }
+
+    .news-card .date {
+      font-size: 10px;
+      color: #999;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .news-card h4 {
+      font-size: 14px;
+      color: var(--text);
+      margin-bottom: 5px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .news-card p {
+      font-size: 12px;
+      color: #666;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .news-img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      background: #eee;
+    }
+
+    /* --- MODAL --- */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 25px;
+      border-radius: 25px;
+      max-width: 500px;
+      width: 100%;
+      max-height: 80vh;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .modal-header {
+      border-bottom: 2px solid var(--secondary);
+      padding-bottom: 15px;
+      margin-bottom: 15px;
+    }
+
+    .btn-close-modal {
+      position: absolute;
+      top: 15px; right: 20px;
+      font-size: 24px;
+      cursor: pointer;
+      color: #ccc;
+    }
+
+    /* --- DASHBOARD --- */
+    #dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .menu-card.full-width {
+      grid-column: span 2;
+      background: linear-gradient(135deg, var(--secondary) 0%, #ffffff 100%);
+      border: 2px dashed var(--primary);
+    }
+
+    .menu-card {
+      background: var(--card-bg);
+      padding: 25px 15px;
+      border-radius: 22px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.03);
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 1px solid #f0f0f0;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--primary);
+      background: white;
+      box-shadow: 0 15px 40px rgba(11, 61, 61, 0.1);
+    }
+
+    .menu-card .icon {
+      font-size: 35px;
+      margin-bottom: 12px;
+      display: inline-block;
+      padding: 15px;
+      background: var(--secondary);
+      border-radius: 50%;
+      transition: all 0.3s ease;
+    }
+
+    .menu-card:hover .icon {
+      background: var(--accent);
+      transform: rotate(10deg);
+    }
+
+    .menu-card h3 {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* --- VIEW SLIDER (MODERN APP FEEL) --- */
+    .slider-viewport {
+      width: 100%;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .slider-track {
+      display: flex;
+      width: 200%; /* Two views */
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+
+    .view-slide {
+      width: 50%;
+      padding: 15px 10px;
+    }
+
+    .view-card {
+      background: var(--card-bg);
+      padding: 30px 20px;
+      border-radius: 25px;
+      margin-bottom: 20px;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeOut {
+      from { opacity: 1; transform: scale(1); }
+      to { opacity: 0; transform: scale(0.95); }
+    }
+
+    .fade-out {
+      animation: fadeOut 0.3s forwards;
+    }
+
+    /* --- BREADCRUMB --- */
+    .breadcrumb {
+      background: white;
+      margin: -15px 20px 20px 20px;
+      padding: 10px 15px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #999;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+      display: none;
+      z-index: 5;
+      position: relative;
+    }
+
+    .breadcrumb span {
+      color: var(--primary);
+    }
+
+    .req { color: #eb4d4b; margin-left: 3px; }
+
+    .view-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .btn-back {
+      background: var(--secondary);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin-right: 15px;
+      color: var(--primary);
+      transition: all 0.2s ease;
+    }
+
+    .btn-back:hover {
+      background: var(--accent);
+      transform: scale(1.1);
+    }
+
+    h2 {
+      font-size: 20px;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* --- INPUTS --- */
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #636e72;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 1.5px solid #eee;
+      background: #fdfdfd;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(255, 140, 0, 0.1);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    /* --- FILE BOX --- */
+    .file-box {
+      border: 2px dashed #ddd;
+      padding: 25px 20px;
+      border-radius: 20px;
+      text-align: center;
+      margin-bottom: 25px;
+      background: #fafafa;
+    }
+
+    .btn-upload {
+      background: var(--secondary);
+      color: var(--primary-dark);
+      padding: 10px 15px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 5px;
+      font-size: 13px;
+      display: inline-block;
+      width: 100%;
+    }
+
+    .preview img {
+      width: 100%;
+      margin-top: 10px;
+      border-radius: 10px;
+      display: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    /* --- SUBMIT BUTTON --- */
+    #btnSubmit {
+      background: var(--primary);
+      color: white;
+      padding: 16px;
+      border: none;
+      border-radius: 18px;
+      width: 100%;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 20px;
+      box-shadow: 0 8px 25px rgba(11, 61, 61, 0.2);
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    #btnSubmit:hover {
+      background: var(--primary-dark);
+      transform: scale(1.02);
+    }
+
+    /* --- PWA INSTALL BANNER --- */
+    #pwa-banner {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, var(--primary) 0%, #125E5E 100%);
+      color: white;
+      padding: 15px 20px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      display: none;
+      z-index: 9999;
+      align-items: center;
+      gap: 15px;
+      animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    #pwa-banner img {
+      width: 45px;
+      height: 45px;
+      border-radius: 10px;
+      background: white;
+      padding: 5px;
+    }
+
+    .pwa-text { flex: 1; }
+    .pwa-text b { display: block; font-size: 14px; color: var(--accent); }
+    .pwa-text p { font-size: 11px; opacity: 0.9; margin: 0; line-height: 1.3; }
+
+    #btn-pwa-install {
+      background: var(--accent);
+      color: var(--primary-dark);
+      border: none;
+      padding: 8px 15px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #btnSubmit:disabled {
+      background: #ccc;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 11px;
+      color: #999;
+      padding-bottom: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    footer i {
+      color: var(--primary);
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    /* --- REUSABLE UTILS --- */
+    .hidden { display: none !important; }
+    .active { display: block; }
+
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <img src="desa.png" class="logo-img" alt="Logo Desa">
+    <h1>SUSUKAN NYAMAN</h1>
+    <p>Sistem Usulan, Keluhan, Aspirasi, dan Layanan</p>
+    <div class="header-detail">
+      PEMERINTAH DESA SUSUKAN
+      <span class="header-subdetail">Kecamatan Susukan - Kabupaten Cirebon</span>
+    </div>
+  </header>
+
+  <!-- BREADCRUMB NAVIGATION -->
+  <div id="breadcrumb" class="breadcrumb">
+    DESA SUSUKAN &gt; <span id="bc-title"></span>
+  </div>
+
+  <!-- MAIN CONTENT SLIDER -->
+  <div class="slider-viewport">
+    <div id="main-track" class="slider-track">
+      
+      <!-- DASHBOARD SLIDE -->
+      <div class="view-slide" id="dashboard-slide">
+        <div id="dashboard">
+          <!-- ANNOUNCEMENT SECTION -->
+          <div class="news-section" style="margin-top: 0;">
+            <div id="news-loading">⌛ Memuat Berita Desa...</div>
+            <div id="news-list" class="news-container" style="display: none;"></div>
+          </div>
+
+          <div id="dashboard-grid">
+            <div class="menu-card full-width" onclick="goToSuratOnline()">
+              <span class="icon">✉️</span>
+              <h3>Layanan Surat Online</h3>
+            </div>
+            <div class="menu-card" onclick="openService('bantuan', 'Pengusulan Bantuan')">
+              <span class="icon">🎁</span>
+              <h3>Pengusulan<br>Bantuan</h3>
+            </div>
+            <div class="menu-card" onclick="openService('pinjam', 'Peminjaman Aset')">
+              <span class="icon">🏚️</span>
+              <h3>Peminjaman<br>Aset Desa</h3>
+            </div>
+            <div class="menu-card" onclick="openService('aspirasi', 'Aspirasi')">
+              <span class="icon">💡</span>
+              <h3>Aspirasi<br>Masyarakat</h3>
+            </div>
+            <div class="menu-card" onclick="openService('keluhan', 'Keluhan / Pengaduan')">
+              <span class="icon">📢</span>
+              <h3>Keluhan /<br>Pengaduan</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORM VIEW SLIDER -->
+      <div class="view-slide" id="form-slide">
+        <div id="formView" class="view-card" style="display: block; box-shadow: none; border: 1px solid #eee;">
+          <div class="view-header" style="margin-bottom: 25px;">
+            <button class="btn-back" onclick="goHome()">❮</button>
+            <h2 id="formTitle" style="font-size: 18px;">Layanan</h2>
+          </div>
+
+          <div class="form-group">
+            <label>Nama Lengkap (Sesuai KTP) <span class="req">*</span></label>
+            <input type="text" id="iptNama" placeholder="Contoh: Budi Santoso">
+          </div>
+          <div class="form-group">
+            <label>Nomor HP / WhatsApp <span class="req">*</span></label>
+            <input type="tel" id="iptNoHp" placeholder="0812xxxx">
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <div class="form-group" style="flex: 1;">
+              <label>RT <span class="req">*</span></label>
+              <input type="number" id="iptRT" placeholder="00">
+            </div>
+            <div class="form-group" style="flex: 1;">
+              <label>RW <span class="req">*</span></label>
+              <input type="number" id="iptRW" placeholder="00">
+            </div>
+          </div>
+          <hr style="margin: 20px 0; border: none; border-top: 1px solid #eee;">
+
+          <!-- Fields dinamis -->
+          <div id="fields_bantuan" class="service-fields hidden">
+            <div class="form-group">
+              <label>Keperluan Bantun <span class="req">*</span></label>
+              <select id="iptKeperluan" onchange="toggleBantuanFields()">
+                <option value="Pengajuan KIS">Pengajuan KIS (Kesehatan)</option>
+                <option value="Pengusulan BPNT/PKH">Pengusulan BPNT / PKH</option>
+                <option value="Pengecekan Desil">Pengecekan Status Desil/DTKS</option>
+                <option value="Penurunan Desil">Permohonan Penurunan Desil</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="fields_pinjam" class="service-fields hidden">
+            <div class="form-group">
+              <label>Aset yang Dipinjam <span class="req">*</span></label>
+              <input type="text" id="iptAset" placeholder="Contoh: Kursi, Tenda, Gedung Serbaguna">
+            </div>
+            <div class="form-group">
+              <label>Tanggal Pinjam <span class="req">*</span></label>
+              <input type="date" id="iptTgl">
+            </div>
+            <div class="form-group">
+              <label>Tanggal Rencana Kembali <span class="req">*</span></label>
+              <input type="date" id="iptTglKembali">
+            </div>
+          </div>
+
+          <div id="fields_aspirasi_keluhan" class="service-fields hidden">
+            <div class="form-group">
+              <label id="lblPesan">Isi Pesan/Laporan <span class="req">*</span></label>
+              <textarea id="iptPesan" placeholder="Tuliskan di sini..."></textarea>
+            </div>
+          </div>
+
+          <!-- Upload Files -->
+          <div id="box_kk" class="file-box hidden">
+            <b>📸 Foto Kartu Keluarga (KK) <span class="req">*</span></b>
+            <button class="btn-upload" onclick="triggerFile('f_kk')">Pilih Foto / Kamera</button>
+            <input type="file" id="f_kk" accept="image/*" class="hidden" onchange="handleFile(event, 'pv_kk')">
+            <div class="preview"><img id="pv_kk"></div>
+          </div>
+
+          <div id="box_ktp" class="file-box hidden">
+            <b>📸 Foto KTP Pemohon <span class="req">*</span></b>
+            <button class="btn-upload" onclick="triggerFile('f_ktp')">Pilih Foto / Kamera</button>
+            <input type="file" id="f_ktp" accept="image/*" class="hidden" onchange="handleFile(event, 'pv_ktp')">
+            <div class="preview"><img id="pv_ktp"></div>
+          </div>
+
+          <!-- Batuan Khusus -->
+          <div id="box_rumah_depan" class="file-box hidden">
+            <b>📸 Foto Rumah (Depan) <span class="req">*</span></b>
+            <button class="btn-upload" onclick="triggerFile('f_rumah_depan')">Pilih Foto</button>
+            <input type="file" id="f_rumah_depan" accept="image/*" class="hidden" onchange="handleFile(event, 'pv_rd')">
+            <div class="preview"><img id="pv_rd"></div>
+          </div>
+
+          <div id="box_rumah_dalam" class="file-box hidden">
+            <b>📸 Foto Rumah (Dalam) <span class="req">*</span></b>
+            <button class="btn-upload" onclick="triggerFile('f_rumah_dalam')">Pilih Foto</button>
+            <input type="file" id="f_rumah_dalam" accept="image/*" class="hidden" onchange="handleFile(event, 'pv_ri')">
+            <div class="preview"><img id="pv_ri"></div>
+          </div>
+
+          <div id="box_listrik" class="file-box hidden">
+            <b>📸 Foto Rekening Listrik / PBB <span class="req">*</span></b>
+            <button class="btn-upload" onclick="triggerFile('f_listrik')">Pilih Foto</button>
+            <input type="file" id="f_listrik" accept="image/*" class="hidden" onchange="handleFile(event, 'pv_ls')">
+            <div class="preview"><img id="pv_ls"></div>
+          </div>
+
+          <!-- Pinjam Aset -->
+          <div id="box_ktp_pinjam" class="file-box hidden">
+            <b>📸 Foto KTP Peminjam <span class="req">*</span></b>
+            <button class="btn-upload" onclick="triggerFile('f_ktp_pinjam')">Pilih Foto</button>
+            <input type="file" id="f_ktp_pinjam" accept="image/*" class="hidden" onchange="handleFile(event, 'pv_ktpp')">
+            <div class="preview"><img id="pv_ktpp"></div>
+          </div>
+
+          <!-- Aspirasi / Keluhan -->
+          <div id="box_foto_aspirasi" class="file-box hidden">
+            <b>📸 Foto Lokasi / Dokumentasi <span class="req">*</span></b>
+            <button class="btn-upload" onclick="triggerFile('f_aspirasi')">Pilih Foto</button>
+            <input type="file" id="f_aspirasi" accept="image/*" class="hidden" onchange="handleFile(event, 'pv_asp')">
+            <div class="preview"><img id="pv_asp"></div>
+          </div>
+
+          <div id="boxBukti" class="file-box hidden">
+            <b>📸 Foto Bukti Pengaduan <span class="req">*</span></b>
+            <button class="btn-upload" onclick="triggerFile('f_bukti')">Pilih Foto</button>
+            <input type="file" id="f_bukti" accept="image/*" class="hidden" onchange="handleFile(event, 'pv2')">
+            <div class="preview"><img id="pv2"></div>
+          </div>
+
+          <button id="btnSubmit" onclick="submitForm()">🚀 Kirim Laporan Sekarang</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Pemerintah Desa Susukan <br>
+    <i>#SusukanNyaman #DesaDigital</i>
+  </footer>
+</div>
+
+<!-- PWA Installation Banner -->
+<div id="pwa-banner">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Seal_of_Cirebon_Regency.png" alt="Logo">
+  <div class="pwa-text">
+    <b>Pasang Aplikasi Desa</b>
+    <p>Akses layanan Desa Susukan lebih cepat & mudah dari layar HP.</p>
+  </div>
+  <button id="btn-pwa-install">Pasang</button>
+</div>
+
+<!-- MODAL DETAIL PENGUMUMAN -->
+<div id="newsModal" class="modal-overlay" onclick="closeModal()">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <span class="btn-close-modal" onclick="closeModal()">&times;</span>
+    <div class="modal-header">
+      <span id="modalDate" style="font-size: 12px; color: #999;"></span>
+      <h2 id="modalTitle" style="color: var(--primary);"></h2>
+    </div>
+    <img id="modalImg" class="news-img" style="height: auto; max-height: 300px; display: none;">
+    <div id="modalBody" style="font-size: 14px; white-space: pre-wrap;"></div>
+  </div>
+</div>
+
+<script>
+  let currentService = '';
+  const GAS_URL = "https://script.google.com/macros/s/AKfycbyYKzsIJ8apUjSmmR8Hx7e1x_HL34S7xCws3rCx3thzCXCCSU1zcLl03AisB6gg4fOV/exec";
+
+  window.onload = loadNews;
+
+  // Fungsi mengubah link sharing Drive menjadi link gambar langsung
+  function driveUrlFix(url) {
+    if (!url || !url.includes('drive.google.com')) return url;
+    const id = url.match(/[-\w]{25,}/);
+    return id ? `https://drive.google.com/thumbnail?id=${id[0]}&sz=w1000` : url;
+  }
+
+  async function loadNews() {
+    try {
+      const response = await fetch(GAS_URL);
+      const resData = await response.json();
+      
+      if (resData.news && resData.news.length > 0) {
+        const list = document.getElementById('news-list');
+        list.innerHTML = '';
+        resData.news.forEach(item => {
+          const card = document.createElement('div');
+          const fixedImg = driveUrlFix(item.image);
+          card.className = 'news-card';
+          card.onclick = () => showNewsDetail(item);
+          card.innerHTML = `
+            ${fixedImg ? `<img src="${fixedImg}" class="news-img">` : ''}
+            <span class="date">${item.date}</span>
+            <h4>${item.title}</h4>
+            <p>${item.content}</p>
+          `;
+          list.appendChild(card);
+        });
+        document.getElementById('news-loading').style.display = 'none';
+        list.style.display = 'flex';
+      } else {
+        document.getElementById('news-loading').innerText = "Belum ada pengumuman hari ini.";
+      }
+    } catch (e) {
+      document.getElementById('news-loading').innerText = "⚠️ Belum ada pengumuman hari ini.";
+    }
+  }
+
+  function showNewsDetail(item) {
+    document.getElementById('modalDate').innerText = item.date;
+    document.getElementById('modalTitle').innerText = item.title;
+    document.getElementById('modalBody').innerText = item.content;
+    
+    const mImg = document.getElementById('modalImg');
+    const fixed = driveUrlFix(item.image);
+    if (fixed) {
+      mImg.src = fixed;
+      mImg.style.display = 'block';
+    } else {
+      mImg.style.display = 'none';
+    }
+    
+    document.getElementById('newsModal').style.display = 'flex';
+  }
+
+  function closeModal() {
+    document.getElementById('newsModal').style.display = 'none';
+  }
+
+  function goToSuratOnline() {
+    // Mengarahkan ke file index di dalam folder layanan_surat (menggunakan underscore)
+    window.location.href = "layanan_surat/index.html";
+  }
+
+  function openService(id, title) {
+    currentService = id;
+    
+    // Ambil ikon dari card asli
+    const cards = document.querySelectorAll('.menu-card');
+    let icon = '';
+    cards.forEach(c => {
+      if (c.getAttribute('onclick')?.includes(id)) {
+        icon = c.querySelector('.icon').innerText;
+      }
+    });
+
+    // Jalankan Slide Animasi
+    document.getElementById('main-track').style.transform = 'translateX(-50%)';
+
+    // Sesuaikan Header & Form
+    document.getElementById('formTitle').innerHTML = `<span>${icon}</span> ${title}`;
+    
+    // Tampilkan Breadcrumb
+    const bc = document.getElementById('breadcrumb');
+    document.getElementById('bc-title').innerText = title.toUpperCase();
+    bc.style.display = 'block';
+    
+    // Auto Scroll ke atas
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Reset fields & File Boxes
+    document.querySelectorAll('.service-fields, .file-box').forEach(f => f.classList.add('hidden'));
+
+    if (id === 'bantuan') {
+      document.getElementById('fields_bantuan').classList.remove('hidden');
+      document.getElementById('box_kk').classList.remove('hidden');
+      document.getElementById('box_ktp').classList.remove('hidden');
+      document.getElementById('box_rumah_depan').classList.remove('hidden');
+      document.getElementById('box_rumah_dalam').classList.remove('hidden');
+      document.getElementById('box_listrik').classList.remove('hidden');
+    } else if (id === 'pinjam') {
+      document.getElementById('fields_pinjam').classList.remove('hidden');
+      document.getElementById('box_ktp_pinjam').classList.remove('hidden');
+    } else {
+      document.getElementById('fields_aspirasi_keluhan').classList.remove('hidden');
+      const labelTxt = (id === 'aspirasi') ? 'Detail Aspirasi' : 'Detail Keluhan';
+      document.getElementById('lblPesan').innerHTML = `${labelTxt} <span class="req">*</span>`;
+      
+      if (id === 'aspirasi') {
+        document.getElementById('box_foto_aspirasi').classList.remove('hidden');
+      } else {
+        document.getElementById('boxBukti').classList.remove('hidden');
+      }
+    }
+  }
+
+  function toggleBantuanFields() {
+    const kep = document.getElementById('iptKeperluan').value;
+    const isPengecekan = (kep === 'Pengecekan Desil');
+    
+    // Hanya pengecekan yang menyembunyikan elemen
+    document.getElementById('box_ktp').classList.toggle('hidden', isPengecekan);
+    document.getElementById('box_rumah_depan').classList.toggle('hidden', isPengecekan);
+    document.getElementById('box_rumah_dalam').classList.toggle('hidden', isPengecekan);
+    document.getElementById('box_listrik').classList.toggle('hidden', isPengecekan);
+    
+    // Foto KK selalu muncul untuk semua kategori bantuan
+    document.getElementById('box_kk').classList.remove('hidden');
+  }
+
+  function goHome() {
+    document.getElementById('breadcrumb').style.display = 'none';
+    document.getElementById('main-track').style.transform = 'translateX(0%)';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function triggerFile(id) {
+    document.getElementById(id).click();
+  }
+
+  function handleFile(event, previewId) {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.getElementById(previewId);
+        img.src = e.target.result;
+        img.style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+
+  async function toBase64(file) {
+    if (!file) return null;
+    return new Promise((resolve) => {
+      const img = new Image();
+      const reader = new FileReader();
+      reader.onload = e => img.src = e.target.result;
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        let w = img.width, h = img.height;
+        const max = 1200;
+        if (w > h && w > max) { h *= max / w; w = max; }
+        else if (h > max) { w *= max / h; h = max; }
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL("image/jpeg", 0.7).split(",")[1]);
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function submitForm() {
+    const btn = document.getElementById('btnSubmit');
+    const nama = document.getElementById('iptNama').value.trim();
+    const nohp = document.getElementById('iptNoHp').value.trim();
+    const rt = document.getElementById('iptRT').value.trim();
+    const rw = document.getElementById('iptRW').value.trim();
+
+    // 1. Validasi Identitas Dasar
+    if (!nama) return alert("Mohon isi Nama Lengkap Anda!");
+    if (!nohp) return alert("Mohon isi Nomor WhatsApp Anda!");
+    if (!rt || !rw) return alert("Mohon lengkapi data RT dan RW!");
+
+    // Helper: Validasi File
+    function cekFile(id, label) {
+      if (document.getElementById(id).files.length === 0) {
+        throw new Error("Mohon unggah " + label);
+      }
+    }
+
+    try {
+      const payload = {
+        type: currentService.toUpperCase(),
+        nama, 
+        nohp,
+        rt,
+        rw,
+        timestamp: new Date().toISOString(),
+        files: [] 
+      };
+
+      // 2. Validasi & Pengambilan Data sesuai Layanan
+      if (currentService === 'bantuan') {
+        const kep = document.getElementById('iptKeperluan').value;
+        payload.keperluan = kep;
+        
+        cekFile('f_kk', 'Foto Kartu Keluarga (KK)');
+        if (kep !== 'Pengecekan Desil') {
+          cekFile('f_ktp', 'Foto KTP Pemohon');
+          cekFile('f_rumah_depan', 'Foto Rumah Tampak Depan');
+          cekFile('f_rumah_dalam', 'Foto Rumah Tampak Dalam');
+          cekFile('f_listrik', 'Foto Rekening Listrik / PBB');
+        }
+      } 
+      else if (currentService === 'pinjam') {
+        const aset = document.getElementById('iptAset').value.trim();
+        const t1 = document.getElementById('iptTgl').value;
+        const t2 = document.getElementById('iptTglKembali').value;
+        
+        if (!aset) return alert("Mohon isi Aset yang ingin dipinjam!");
+        if (!t1 || !t2) return alert("Mohon tentukan Tanggal Pinjam dan Kembali!");
+        
+        payload.aset = aset;
+        payload.tgl = t1;
+        payload.tglKembali = t2;
+        cekFile('f_ktp_pinjam', 'Foto KTP Peminjam');
+      } 
+      else if (currentService === 'aspirasi' || currentService === 'keluhan') {
+        const pesan = document.getElementById('iptPesan').value.trim();
+        if (!pesan) {
+          const msg = (currentService === 'aspirasi') ? "Detail Aspirasi" : "Detail Keluhan";
+          return alert("Mohon tuliskan " + msg + " Anda!");
+        }
+        
+        payload.pesan = pesan;
+        if (currentService === 'keluhan') {
+          cekFile('f_bukti', 'Foto Bukti Pengaduan');
+        } else {
+          cekFile('f_aspirasi', 'Foto Lokasi / Dokumentasi Aspirasi');
+        }
+      }
+
+      // 3. Jika lolos validasi, baru memproses file ke Base64
+      btn.disabled = true;
+      btn.innerText = "⚡ Mengunggah Data...";
+
+      async function processFile(inputId, label) {
+        const file = document.getElementById(inputId).files[0];
+        if (file) {
+          const b64 = await toBase64(file);
+          payload.files.push({
+            data: b64,
+            name: `${label}_${nama}_${Date.now()}.jpg`
+          });
+        }
+      }
+
+      // Proses semua file yang ada sesuai id service
+      if (currentService === 'bantuan') {
+        await processFile('f_kk', 'KK');
+        if (payload.keperluan !== 'Pengecekan Desil') {
+          await processFile('f_ktp', 'KTP');
+          await processFile('f_rumah_depan', 'RUMAH_DEPAN');
+          await processFile('f_rumah_dalam', 'RUMAH_DALAM');
+          await processFile('f_listrik', 'LISTRIK');
+        }
+      } else if (currentService === 'pinjam') {
+        await processFile('f_ktp_pinjam', 'KTP_PEMINJAM');
+      } else if (currentService === 'aspirasi') {
+        await processFile('f_aspirasi', 'FOTO_ASPIRASI');
+      } else if (currentService === 'keluhan') {
+        await processFile('f_bukti', 'BUKTI_KELUHAN');
+      }
+
+      // Kirim ke GAS
+      await fetch(GAS_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: JSON.stringify(payload)
+      });
+
+      alert("🎉 Sukses! Laporan telah diterima. Admin akan segera memproses.");
+      location.reload();
+
+    } catch (e) {
+      alert("⚠️ " + e.message);
+      btn.disabled = false;
+      btn.innerText = "🚀 Kirim Laporan Sekarang";
+    }
+  }
+
+  // ---------------------------------------------------------
+  // PWA & INSTALLATION LOGIC
+  // ---------------------------------------------------------
+  let deferredPrompt;
+  const pwaBanner = document.getElementById('pwa-banner');
+  const installBtn = document.getElementById('btn-pwa-install');
+
+  // Registrasi Service Worker
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').then(reg => {
+        console.log('SW Registered!', reg);
+      }).catch(err => {
+        console.log('SW Registration Failed!', err);
+      });
+    });
+  }
+
+  // Tangkap event instalasi
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    // Munculkan banner cantik kita
+    pwaBanner.style.display = 'flex';
+  });
+
+  installBtn.addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      console.log(`User response to install: ${outcome}`);
+      deferredPrompt = null;
+      pwaBanner.style.display = 'none';
+    }
+  });
+
+  // Sembunyikan banner jika aplikasi sudah terinstal
+  window.addEventListener('appinstalled', () => {
+    pwaBanner.style.display = 'none';
+    deferredPrompt = null;
+    console.log('PWA was installed!');
+  });
+</script>
+
+</body>
+</html>

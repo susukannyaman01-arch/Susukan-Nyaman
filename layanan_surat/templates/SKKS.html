@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Kartu Keluarga Sementara</title>
+    <style>
+        @page { size: F4 landscape; margin: 8mm 12mm; }
+        body { 
+            font-family: Arial, Helvetica, sans-serif; 
+            margin: 0; padding: 0; font-size: 8.5pt; line-height: 1.2; 
+        }
+        
+        /* HEADER SECTION */
+        .kop-wrapper {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 5px;
+        }
+        .logo-container {
+            width: 15%;
+            text-align: center;
+        }
+        .logo-kiri {
+            width: 75px;
+            height: auto;
+        }
+        .logo-text {
+            font-size: 8pt;
+            font-weight: bold;
+            margin-top: 2px;
+        }
+        .title-container {
+            width: 70%;
+            text-align: center;
+            padding-top: 10px;
+        }
+        .judul-kk {
+            font-size: 22pt;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+        .nomor-kk {
+            font-size: 16pt;
+            margin-top: 5px;
+            font-weight: bold;
+        }
+
+        /* INFO KEPALA KELUARGA SECTION */
+        .info-grid {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 8.5pt;
+        }
+        .info-table {
+            border-collapse: collapse;
+        }
+        .info-table td {
+            padding: 1px 5px 1px 0;
+            border: none;
+            vertical-align: top;
+        }
+        .info-label {
+            width: 130px;
+        }
+        .titik-dua {
+            width: 10px;
+        }
+
+        /* MAIN DATA TABLES */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 4px;
+            text-align: center;
+            font-size: 7.5pt;
+        }
+        .data-table th, .data-table td {
+            border: 1px solid black;
+            padding: 1px 2px;
+        }
+        .data-table th {
+            font-weight: bold;
+            vertical-align: middle;
+            background-color: transparent;
+            text-align: center; /* Default header tengah */
+        }
+        
+        .numbering-row th {
+            font-weight: normal;
+            font-size: 7pt;
+            padding: 0px;
+        }
+        
+        .data-table tbody tr {
+            height: 15px; /* Sangat rapat agar muat */
+        }
+        .cell-left {
+            text-align: left !important;
+            padding-left: 4px !important;
+        }
+
+        /* Tweak column widths for Table 1 */
+        .col-no { width: 2%; }
+        .col-nama { width: 17%; text-align: right !important; }
+        .col-nik { width: 13%; }
+        .col-jk { width: 9%; }
+        .col-tempat { width: 10%; }
+        .col-tgl { width: 8%; }
+        .col-agama { width: 8%; }
+        .col-pendidikan { width: 14%; }
+        .col-pekerjaan { width: 12%; }
+        .col-goldar { width: 7%; }
+
+        /* FOOTER & TTD SECTION */
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2px;
+            align-items: flex-start;
+        }
+        .footer-left {
+            width: 35%;
+        }
+        .footer-label-table {
+            border-collapse: collapse;
+            font-size: 7.5pt;
+            margin-bottom: 2px;
+        }
+        .footer-label-table td {
+            padding: 0px 0; border: none;
+        }
+        .ket-box {
+            border: 1px solid black;
+            padding: 3px;
+            font-size: 7pt;
+            border-radius: 3px;
+        }
+        .ket-box strong { text-decoration: underline; }
+        
+        .ttd-box {
+            width: 30%;
+            text-align: center;
+        }
+        .ttd-jabatan {
+            margin-bottom: 35px; /* Persempit ruang tanda tangan */
+        }
+        .ttd-nama {
+            font-weight: bold;
+        }
+        .garis-bawah {
+            display: inline-block;
+            border-bottom: 1px solid black;
+            width: 80%;
+        }
+
+        @media print {
+            body { margin: 0; padding: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- KOP BARIS ATAS -->
+    <div class="kop-wrapper">
+        <div class="logo-container">
+            <img src="templates/logo_garuda.png" alt="Garuda" class="logo-kiri" onerror="this.style.display='none'">
+            <div class="logo-text">REPUBLIK INDONESIA</div>
+        </div>
+        <div class="title-container">
+            <div class="judul-kk">KARTU KELUARGA SEMENTARA</div>
+            <div class="nomor-kk">No. 400.10.2.2/{nomor_surat}-TUM</div>
+        </div>
+        <div class="logo-container">
+            <!-- Kosong di kanan -->
+        </div>
+    </div>
+
+    <!-- INFO GRID -->
+    <div class="info-grid">
+        <table class="info-table">
+            <tr><td class="info-label">Nama Kepala Keluarga</td><td class="titik-dua">:</td><td>{nama_kk}</td></tr>
+            <tr><td class="info-label">Alamat</td><td class="titik-dua">:</td><td>{alamat_kk}</td></tr>
+            <tr><td class="info-label">RT/RW</td><td class="titik-dua">:</td><td>{rt_kk}/{rw_kk}</td></tr>
+            <tr><td class="info-label">Kode Pos</td><td class="titik-dua">:</td><td>45166</td></tr>
+        </table>
+        <table class="info-table" style="margin-right: 50px;">
+            <tr><td class="info-label" style="width:100px;">Desa/Kelurahan</td><td class="titik-dua">:</td><td>SUSUKAN</td></tr>
+            <tr><td class="info-label">Kecamatan</td><td class="titik-dua">:</td><td>SUSUKAN</td></tr>
+            <tr><td class="info-label">Kabupaten/Kota</td><td class="titik-dua">:</td><td>CIREBON</td></tr>
+            <tr><td class="info-label">Provinsi</td><td class="titik-dua">:</td><td>JAWA BARAT</td></tr>
+        </table>
+    </div>
+
+    <!-- TABEL 1 -->
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th class="col-no">No</th>
+                <th class="col-nama">Nama Lengkap</th>
+                <th class="col-nik">NIK</th>
+                <th class="col-jk">Jenis<br>Kelamin</th>
+                <th class="col-tempat">Tempat Lahir</th>
+                <th class="col-tgl">Tanggal<br>Lahir</th>
+                <th class="col-agama">Agama</th>
+                <th class="col-pendidikan">Pendidikan</th>
+                <th class="col-pekerjaan">Jenis Pekerjaan</th>
+                <th class="col-goldar">Golongan<br>Darah</th>
+            </tr>
+            <tr class="numbering-row">
+                <th></th>
+                <th>(1)</th>
+                <th>(2)</th>
+                <th>(3)</th>
+                <th>(4)</th>
+                <th>(5)</th>
+                <th>(6)</th>
+                <th>(7)</th>
+                <th>(8)</th>
+                <th>(9)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {kks_tabel_1_rows}
+        </tbody>
+    </table>
+
+    <!-- TABEL 2 -->
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th rowspan="2" class="col-no">No</th>
+                <th rowspan="2" style="width: 12%;">Status<br>Perkawinan</th>
+                <th rowspan="2" style="width: 9%;">Tanggal<br>Perkawinan</th>
+                <th rowspan="2" style="width: 14%;">Status Hubungan<br>Dalam Keluarga</th>
+                <th rowspan="2" style="width: 10%;">Kewarganegaraan</th>
+                <th colspan="2">Dokumen Imigrasi</th>
+                <th colspan="2">Nama Orang Tua</th>
+            </tr>
+            <tr>
+                <th style="width: 12%;">No. Paspor</th>
+                <th style="width: 12%;">No. KITAP</th>
+                <th style="width: 14%;">Ayah</th>
+                <th style="width: 14%;">Ibu</th>
+            </tr>
+            <tr class="numbering-row">
+                <th></th>
+                <th>(10)</th>
+                <th>(11)</th>
+                <th>(12)</th>
+                <th>(13)</th>
+                <th>(14)</th>
+                <th>(15)</th>
+                <th>(16)</th>
+                <th>(17)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {kks_tabel_2_rows}
+        </tbody>
+    </table>
+
+    <!-- BAGIAN FOOTER & TTD -->
+    <div class="footer-grid">
+        <!-- KIRI -->
+        <div class="footer-left">
+            <table class="footer-label-table">
+                <tr><td width="120">Dikeluarkan Tanggal</td><td width="10">:</td><td>{tanggal_surat}</td></tr>
+            </table>
+            
+            <div class="ket-box">
+                <strong>Keterangan :</strong><br>
+                Kartu Keluarga ini hanya bersifat sementara yang berlaku sampai Kartu Keluarga Asli keluar dan dipergunakan sebagaimana mestinya.
+            </div>
+        </div>
+        
+        <!-- TENGAH -->
+        <div class="ttd-box">
+            <div class="ttd-jabatan">KEPALA KELUARGA</div>
+            <div class="ttd-nama garis-bawah" style="width: 70%;"></div>
+        </div>
+
+        <!-- KANAN -->
+        <div class="ttd-box">
+            <div class="ttd-jabatan"><br>KUWU SUSUKAN</div>
+            <div class="ttd-nama garis-bawah">SAEFUDIN ADIANSYAH, SE</div>
+        </div>
+    </div>
+
+</body>
+</html>

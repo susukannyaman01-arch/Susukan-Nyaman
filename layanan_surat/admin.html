@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SiCepatDesa - Admin Panel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #eef2f5;
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(135deg, #0f3d3d 0%, #1a6b6b 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .navbar h1 {
+            font-size: 1.3rem;
+        }
+
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Dashboard Cards */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .card h3 {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .card .number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a6b6b;
+        }
+
+        .card.menunggu .number {
+            color: #f39c12;
+        }
+
+        .card.diproses .number {
+            color: #3498db;
+        }
+
+        .card.siap .number {
+            color: #27ae60;
+        }
+
+        .card.selesai .number {
+            color: #95a5a6;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: white;
+            border-radius: 16px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-section label {
+            font-weight: 500;
+            color: #333;
+        }
+
+        .filter-section select,
+        .filter-section input {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            font-family: inherit;
+        }
+
+        .refresh-btn {
+            background: #1a6b6b;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-left: auto;
+        }
+
+        /* Table */
+        .table-container {
+            background: white;
+            border-radius: 20px;
+            overflow-x: auto;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        th {
+            background: #f8f9fa;
+            padding: 15px 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e9ecef;
+            vertical-align: middle;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .status-menunggu {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-diproses {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        .status-siap {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-selesai {
+            background: #e2e3e5;
+            color: #383d41;
+        }
+
+        .btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin: 2px;
+        }
+
+        .btn-cetak {
+            background: #1a6b6b;
+            color: white;
+        }
+
+        .btn-cetak:hover {
+            background: #0f4d4d;
+        }
+
+        .btn-antar {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-antar:hover {
+            background: #1e8e4f;
+        }
+
+        .btn-detail {
+            background: #3498db;
+            color: white;
+        }
+
+        .login-container {
+            max-width: 400px;
+            margin: 100px auto;
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .login-container h2 {
+            color: #0f3d3d;
+            margin-bottom: 20px;
+        }
+
+        .login-container input {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            font-size: 1rem;
+        }
+
+        .login-container button {
+            width: 100%;
+            background: #1a6b6b;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .error-msg {
+            color: #e74c3c;
+            margin-top: 10px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 90%;
+            max-height: 90%;
+            overflow: auto;
+        }
+
+        .modal-close {
+            float: right;
+            font-size: 24px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="loginSection" class="login-container">
+        <h2>🔐 Admin SiCepatDesa</h2>
+        <p>Masuk ke panel admin desa</p>
+        <input type="password" id="passwordInput" placeholder="Masukkan password admin">
+        <button class="btn-login" onclick="login()">MASUK</button>
+        <div id="loginError" class="error-msg"></div>
+    </div>
+
+    <div id="adminPanel" style="display: none;">
+        <div class="navbar">
+            <div class="logo">
+                <span>🌾</span>
+                <h1>SiCepatDesa - Admin Panel</h1>
+            </div>
+            <div>
+                <span style="margin-right: 15px;">Desa Susukan</span>
+                <button class="logout-btn" onclick="logout()">Keluar</button>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Dashboard Cards -->
+            <div class="dashboard">
+                <div class="card menunggu">
+                    <h3>📋 Menunggu Proses</h3>
+                    <div class="number" id="countMenunggu">0</div>
+                </div>
+                <div class="card diproses">
+                    <h3>⚙️ Diproses</h3>
+                    <div class="number" id="countDiproses">0</div>
+                </div>
+                <div class="card siap">
+                    <h3>🏍️ Siap Antar</h3>
+                    <div class="number" id="countSiap">0</div>
+                </div>
+                <div class="card selesai">
+                    <h3>✅ Selesai</h3>
+                    <div class="number" id="countSelesai">0</div>
+                </div>
+            </div>
+
+            <!-- Filter -->
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <label>Filter Status:</label>
+                <select id="filterStatus" onchange="filterAndRender()">
+                    <option value="all">Semua</option>
+                    <option value="menunggu">Menunggu</option>
+                    <option value="diproses">Diproses</option>
+                    <option value="siap_antar">Siap Antar</option>
+                    <option value="sudah_diantar">Selesai</option>
+                </select>
+
+                <label style="margin-left: 10px;">Cari:</label>
+                <input type="text" id="searchInput" placeholder="Nama / NIK" onkeyup="filterAndRender()">
+                <button class="refresh-btn" onclick="manualRefresh()">🔄 Refresh Data Cloud</button>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Tanggal</th>
+                        <th>Nama</th>
+                        <th>NIK</th>
+                        <th>HP/WA</th>
+                        <th>Jenis Surat</th>
+                        <th>Pengambilan</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <tr>
+                        <td colspan="9" style="text-align: center;">Loading...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    </div>
+
+    <!-- Modal Cetak -->
+    <div id="cetakModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <div id="cetakContent"></div>
+            <button onclick="printSurat()" class="btn btn-cetak" style="margin-top: 20px;">🖨️ Cetak Surat</button>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script>
+        // ========================
+        // ADMIN CONFIG
+        // ========================
+        let currentData = [];
+        let currentPrintHtml = "";
+
+        // Login
+        // Ambil password dari session jika ada
+        let adminPass = sessionStorage.getItem('siCepatAdminPass') || '';
+
+        async function login() {
+            const password = document.getElementById('passwordInput').value;
+            const loginBtn = document.querySelector('.btn-login');
+            const originalText = loginBtn.innerHTML;
+
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '⌛ Memverifikasi...';
+
+            try {
+                const url = `${CONFIG_GAS_URL}?action=fetch&p=${encodeURIComponent(password)}`;
+                const response = await fetch(url);
+                const result = await response.json();
+
+                if (result.status === "success") {
+                    adminPass = password;
+                    sessionStorage.setItem('siCepatAdminPass', adminPass);
+                    document.getElementById('loginSection').style.display = 'none';
+                    document.getElementById('adminPanel').style.display = 'block';
+                    currentData = result.data;
+                    filterAndRender();
+                } else {
+                    document.getElementById('loginError').innerText = 'Password salah atau Akses ditolak!';
+                }
+            } catch (error) {
+                document.getElementById('loginError').innerText = 'Gagal terhubung ke Cloud: ' + error.message;
+            } finally {
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = originalText;
+            }
+        }
+
+        function logout() {
+            sessionStorage.removeItem('siCepatAdminPass');
+            location.reload();
+        }
+
+        // Load data dari Google Sheets via GAS
+        async function loadData() {
+            if (!adminPass) return;
+
+            try {
+                const url = `${CONFIG_GAS_URL}?action=fetch&p=${encodeURIComponent(adminPass)}`;
+                const response = await fetch(url);
+                const result = await response.json();
+
+                if (result.status === "success") {
+                    currentData = result.data;
+                    filterAndRender();
+                }
+            } catch (error) {
+                console.error('Fetch error:', error);
+            }
+        }
+
+        // Cek login otomatis saat halaman dimuat
+        window.onload = () => {
+            if (adminPass) {
+                document.getElementById('loginSection').style.display = 'none';
+                document.getElementById('adminPanel').style.display = 'block';
+                loadData();
+            }
+        };
+
+        // Dapatkan nama surat dari kode
+        function getNamaSurat(kode) {
+            const suratMap = {
+                'SKL': 'Kelahiran', 'SKT': 'Tanah', 'SIK': 'Izin Keramaian',
+                'SKTM': 'Tidak Mampu', 'SKU': 'Usaha', 'SKBN': 'Beda Nama',
+                'SKD': 'Domisili', 'SKM': 'Kematian', 'SKAW': 'Ahli Waris',
+                'SKI': 'Izin (Selaku)', 'SKP': 'Pindah', 'SKUUM': 'Umum',
+                'SPSK': 'SKCK', 'SKBB': 'Berkelakuan Baik', 'SKBM': 'Belum Menikah',
+                'SKUASA': 'Kuasa', 'SKEH': 'Kehilangan', 'SRN': 'Rekomendasi Nikah',
+                'SKPEN': 'Penghasilan', 'SKOT': 'Orang Tua'
+            };
+            return suratMap[kode] || kode;
+        }
+
+        function getStatusBadge(status) {
+            const statusMap = {
+                'menunggu': { class: 'status-menunggu', text: 'Menunggu' },
+                'diproses': { class: 'status-diproses', text: 'Diproses' },
+                'siap_antar': { class: 'status-siap', text: 'Siap Antar' },
+                'sudah_diantar': { class: 'status-selesai', text: 'Selesai' }
+            };
+            const s = statusMap[status] || statusMap['menunggu'];
+            return `<span class="status-badge ${s.class}">${s.text}</span>`;
+        }
+
+        async function updateStatus(id, newStatus) {
+            // Update lokal dulu agar cepat
+            const index = currentData.findIndex(d => d.id === id);
+            if (index !== -1) {
+                currentData[index].status = newStatus;
+                filterAndRender();
+            }
+
+            // Kirim ke Cloud
+            try {
+                const url = `${CONFIG_GAS_URL}?action=update_status&id=${id}&status=${newStatus}&p=${encodeURIComponent(adminPass)}`;
+                const response = await fetch(url);
+                const result = await response.json();
+                if (result.status !== "success") {
+                    console.error("Gagal sinkron status ke Cloud");
+                }
+            } catch (e) {
+                console.error("Error update status:", e);
+            }
+        }
+
+        function sendWhatsApp(id) {
+            const data = currentData.find(d => d.id === id);
+            if (!data || !data.noHp) {
+                alert("Nomor WhatsApp tidak ditemukan!");
+                return;
+            }
+
+            const nama = data.nama;
+            const jenisSurat = getNamaSurat(data.jenisSurat);
+            const pesan = `Halo ${nama}, Surat ${jenisSurat} Anda di Desa Susukan sudah selesai diproses. Silakan diambil. Terima kasih.`;
+
+            // Format nomor (hilangkan karakter non-angka, ganti 0 di depan jadi 62)
+            let phone = String(data.noHp).replace(/\D/g, '');
+            if (phone.startsWith('0')) phone = '62' + phone.slice(1);
+
+            const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(pesan)}`;
+            window.open(waUrl, '_blank');
+        }
+
+        async function deleteData(id) {
+            if (!confirm("⚠️ Anda yakin ingin menghapus data ini secara PERMANEN dari Cloud?")) return;
+
+            // Update lokal
+            currentData = currentData.filter(d => d.id !== id);
+            filterAndRender();
+
+            // Kirim perintah hapus ke Cloud
+            try {
+                const url = `${CONFIG_GAS_URL}?action=delete_row&id=${id}&p=${encodeURIComponent(adminPass)}`;
+                const response = await fetch(url);
+                const result = await response.json();
+                if (result.status !== "success") {
+                    alert("Gagal menghapus data di Cloud!");
+                    loadData(); // Re-fetch jika gagal
+                }
+            } catch (e) {
+                console.error("Error delete data:", e);
+                alert("Terjadi kesalahan koneksi saat menghapus.");
+            }
+        }
+
+        async function generateOfficialNumber(id) {
+            if (!confirm('Berikan nomor surat resmi untuk pengajuan ini? \n(Nomor akan dikunci secara permanen dan diurutkan secara global)')) return;
+
+            const btn = document.getElementById('btnGenNumber');
+            btn.disabled = true;
+            btn.innerHTML = '⌛ Mengunci Nomor...';
+
+            try {
+                const url = `${CONFIG_GAS_URL}?action=generate_number&id=${id}&p=${encodeURIComponent(adminPass)}`;
+                const response = await fetch(url);
+                const result = await response.json();
+
+                if (result.status === "success") {
+                    alert('Nomor Berhasil Dibuat: ' + result.nomor);
+                    await loadData(); // Reload data dari cloud
+                    cetakSurat(id); // Re-render modal cetak
+                } else {
+                    alert('Gagal: ' + result.message);
+                }
+            } catch (error) {
+                alert('Error Koneksi: ' + error.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '🔢 Buat Nomor Surat';
+            }
+        }
+
+        async function cetakSurat(id) {
+            const data = currentData.find(d => d.id === id);
+            if (!data) return;
+
+            try {
+                // Tampilkan loading state
+                document.getElementById('cetakContent').innerHTML = '<p style="text-align:center; padding: 20px;">Memuat template surat...</p>';
+                document.getElementById('cetakModal').style.display = 'flex';
+
+                const response = await fetch(`templates/${data.jenisSurat}.html`);
+                if (!response.ok) {
+                    throw new Error('Template tidak ditemukan');
+                }
+                let templateHtml = await response.text();
+
+                // Format tanggal umum
+                const tglPermohonan = data.tanggalPermohonan ? new Date(data.tanggalPermohonan) : new Date();
+                const strTanggalSurat = tglPermohonan.toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' });
+                const dNames = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+
+                function formatTgl(tglStr) {
+                    if (!tglStr || !tglStr.includes('-')) return tglStr || '';
+                    return new Date(tglStr).toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' });
+                }
+
+                function getHari(tglStr) {
+                    if (!tglStr) return '.......';
+                    return dNames[new Date(tglStr).getDay()];
+                }
+
+                // Fungsi Resover Pintar untuk memetakan key Template ke data Form
+                function resolveValue(key_raw) {
+                    const key = key_raw.toLowerCase();
+
+                    // 1. Cek Exact Match langsung
+                    if (data[key_raw] !== undefined && data[key_raw] !== '') return data[key_raw];
+                    if (data[key] !== undefined && data[key] !== '') return data[key];
+
+                    // KASUS KHUSUS KKS (Harus di atas agar tidak tertabrak substring alamat umum)
+                    if (key === 'alamat_kk') {
+                        return data.dusun ? `DUSUN ${String(data.dusun).toUpperCase()}` : (data.alamat || data.alamatLengkap || '..................');
+                    }
+
+                    // 2. Data Standard Pemohon (Agresif mencari substring)
+                    const isName = key.includes('nama') && !key.includes('ibu') && !key.includes('ayah') && !key.includes('wali') && !key.includes('istri') && !key.includes('suami') && !key.includes('perusahaan') && !key.includes('usaha') && !key.includes('desa') && !key.includes('kecamatan') && !key.includes('kabupaten');
+                    if (isName) return data.nama || '';
+
+                    if (key.includes('nik') && !key.includes('ayah') && !key.includes('ibu') && !key.includes('wali')) return data.nik || '';
+                    if (key === 'no_kk') return data.noKK || '';
+
+                    if (key.includes('jenis_kelamin')) return data.jenis_kelamin || '..................';
+                    if (key.includes('tempat_lahir')) return data.tempatLahirPemohon || data.tempat_lahir || '..................';
+                    if (key.includes('tanggal_lahir')) return formatTgl(data.tanggalLahirPemohon) || formatTgl(data.tanggal_lahir) || '..................';
+                    if (key.includes('pekerjaan') && !key.includes('tujuan')) return data.pekerjaanPemohon || data.pekerjaan || '..................';
+                    if (key.includes('agama')) return data.agama || data.agama_penerima || data.agama_pindah || data.agama_ktp || data.agama_pemberi || data.agama_diberi || data.agama_alm || data.agama_pria || data.agama_wanita || '..................';
+                    if (key.includes('status_perkawinan') || key === 'status') return data.status_perkawinan || data.status_perkawinan_pindah || '..................';
+
+                    if (key.includes('dusun')) return data.dusun || '.......';
+                    if (key.includes('rt_') || key === 'rt') return data.rt || '...';
+                    if (key.includes('rw_') || key === 'rw') return data.rw || '...';
+
+                    if (key.includes('alamat') && !key.includes('usaha')) return data.alamat || data.alamatLengkap || '..................';
+
+                    if (key.includes('desa')) return 'Susukan';
+                    if (key.includes('kecamatan')) return 'Susukan';
+                    if (key.includes('kabupaten')) return 'Cirebon';
+
+                    // 3. Tanggal Surat & Nomor
+                    if (key === 'tanggal_surat') return strTanggalSurat;
+                    if (key === 'nomor_surat') return data.nomorSurat || '.........';
+
+                    // 4. Kasus Khusus Kematian/Almarhum (Pemetaan Alias)
+                    if (key.includes('tempat_meninggal')) return data.tempat_kematian || '..................';
+                    if (key.includes('sebab_meninggal') || key.includes('penyebab')) return data.penyebab_kematian || '..................';
+                    if (key.includes('tanggal_meninggal') || key.includes('tanggal_kematian')) return formatTgl(data.tanggal_kematian) || formatTgl(data.tanggal_hilang) || '..................';
+                    if (key.includes('hari_meninggal')) return getHari(data.tanggal_kematian) || '.......';
+
+                    // 5. Tabel dan Atribut Kepala Keluarga (Sering dipakai di SKTM/Domisili)
+                    if (key.includes('nama_kk')) return data.nama_kk || '..................';
+                    if (key.includes('nik_kk')) return data.nik_kk || '..................';
+                    if (key.includes('tempat_lahir_kk')) return data.tempat_lahir_kk || '..................';
+                    if (key.includes('tanggal_lahir_kk')) return formatTgl(data.tanggal_lahir_kk) || '..................';
+                    if (key.includes('pekerjaan_kk')) return data.pekerjaan_kk || '..................';
+                    if (key.includes('alamat') && !key.includes('usaha') && key !== 'alamat_kk') return data.alamat || data.alamatLengkap || '..................';
+
+                    // 6. Kasus Kebutuhan / Keperluan
+                    if (key.includes('keperluan')) {
+                        // Cari key yang mengandung kata 'keperluan' di data permohonan yang ada isinya
+                        const kepKey = Object.keys(data).find(k => k.toLowerCase().includes('keperluan') && data[k]);
+                        if (kepKey) return data[kepKey];
+                        // Fallback ke key standard jika tidak ditemukan
+                        if (data.keperluan) return data.keperluan;
+                    }
+
+                    // 7. Auto-Format Tanggal jika Isinya Tanggal ISO
+                    const val = data[key_raw] || data[key];
+                    if (val && typeof val === 'string' && val.includes('-') && val.length > 8 && !isNaN(Date.parse(val))) {
+                        // Jika terdeteksi format tanggal (ada strip dan bisa diparse), otomatis ubah ke Indo
+                        return formatTgl(val);
+                    }
+
+                    // 8. PENANGANAN TABEL DINAMIS KHUSUS
+                    if (key === 'ahli_waris_rows') {
+                        try {
+                            const list = JSON.parse(data.ahli_waris_list || '[]');
+                            if (list.length === 0) return '<tr><td colspan="6" style="text-align:center;">Tidak ada data ahli waris</td></tr>';
+                            return list.map((aw, id) => `
+                                <tr>
+                                    <td style="text-align:center;">${id + 1}</td>
+                                    <td>${aw.nama || ''}</td>
+                                    <td>${aw.hubungan || ''}</td>
+                                    <td>${formatTgl(aw.tglLahir)}</td>
+                                    <td>${aw.pekerjaan || ''}</td>
+                                    <td>${aw.tempat || ''}</td>
+                                </tr>
+                            `).join('');
+                        } catch (e) { return '<tr><td colspan="6">Data ahli waris kosong/rusak.</td></tr>'; }
+                    }
+
+                    if (key === 'pengikut_rows') {
+                        try {
+                            const list = JSON.parse(data.pengikut_list || '[]');
+                            if (list.length === 0) return '<tr><td colspan="6" style="text-align:center;">Tidak ada data pengikut</td></tr>';
+                            return list.map((p, id) => `
+                                <tr>
+                                    <td style="text-align:center;">${id + 1}</td>
+                                    <td>${p.nama || ''}</td>
+                                    <td>${p.jk || ''}</td>
+                                    <td>${formatTgl(p.tglLahir) || ''}</td>
+                                    <td>${p.status || ''}</td>
+                                    <td>${p.nik || ''}</td>
+                                </tr>
+                            `).join('');
+                        } catch (e) { return '<tr><td colspan="6">Data pengikut kosong/rusak.</td></tr>'; }
+                    }
+
+                    if (key === 'kks_tabel_1_rows') {
+                        try {
+                            const list = JSON.parse(data.kks_anggota_list || '[]');
+                            let html = '';
+                            for (let i = 0; i < 10; i++) {
+                                const row = list[i] || {};
+                                const isEmpty = !row.nama;
+                                html += `<tr class="${isEmpty ? 'empty-row' : ''}">
+                                    <td>${i + 1}</td>
+                                    <td class="cell-left">${row.nama || '&nbsp;'}</td>
+                                    <td>${row.nik || ''}</td>
+                                    <td>${row.jk || ''}</td>
+                                    <td>${row.tempat || ''}</td>
+                                    <td>${formatTgl(row.tgl) || ''}</td>
+                                    <td>${row.agama || ''}</td>
+                                    <td>${row.pend || ''}</td>
+                                    <td>${row.pek || ''}</td>
+                                    <td>${row.goldar || ''}</td>
+                                </tr>`;
+                            }
+                            return html;
+                        } catch (e) { return '<tr><td colspan="10">Data KKS rusak.</td></tr>'; }
+                    }
+
+                    if (key === 'kks_tabel_2_rows') {
+                        try {
+                            const list = JSON.parse(data.kks_anggota_list || '[]');
+                            let html = '';
+                            for (let i = 0; i < 10; i++) {
+                                const row = list[i] || {};
+                                const isEmpty = !row.nama;
+                                html += `<tr class="${isEmpty ? 'empty-row' : ''}">
+                                    <td>${i + 1}</td>
+                                    <td>${row.status || '&nbsp;'}</td>
+                                    <td>${row.tglkawin || ''}</td>
+                                    <td>${row.shdk || ''}</td>
+                                    <td>${row.wn || ''}</td>
+                                    <td>${row.paspor || ''}</td>
+                                    <td>${row.kitas || ''}</td>
+                                    <td>${row.ayah || ''}</td>
+                                    <td>${row.ibu || ''}</td>
+                                </tr>`;
+                            }
+                            return html;
+                        } catch (e) { return '<tr><td colspan="9">Data KKS rusak.</td></tr>'; }
+                    }
+
+                    // 8. Jika semua format gagal, tangkap fields date apapun yang terkait untuk diformat
+                    if (key.includes('tanggal') || key.includes('tgl')) {
+                        const dVal = data[key] || data[key_raw];
+                        if (dVal) return formatTgl(dVal);
+                    }
+
+                    // Fallback
+                    return '..................';
+                }
+
+                // Ganti placeholder {key} dengan data hasil resolver
+                templateHtml = templateHtml.replace(/\{([a-zA-Z0-9_]+)\}/g, (match, key) => {
+                    return resolveValue(key);
+                });
+
+                // Pastikan alamat gambar logo benar relatif terhadap admin.html
+                templateHtml = templateHtml.replace(/src="([^"]+)"/g, (match, src) => {
+                    if (!src.startsWith('http') && !src.startsWith('templates/')) {
+                        return `src="templates/${src}"`;
+                    }
+                    return match;
+                });
+
+                currentPrintHtml = templateHtml;
+
+                const showGenNum = !data.nomorSurat;
+
+                document.getElementById('cetakContent').innerHTML = `
+                    <div style="background: #fdfdfd; border-radius: 10px; border: 1px solid #ddd; margin-bottom: 15px; padding: 15px; text-align: center;">
+                        <span style="display:block; margin-bottom: 10px; font-weight: 600; color: #1a6b6b;">
+                            Status Nomor: ${data.nomorSurat ? '✅ Resmi (' + data.nomorSurat + ')' : '❌ Belum Ada Nomor'}
+                        </span>
+                        ${showGenNum ? `
+                            <button id="btnGenNumber" onclick="generateOfficialNumber(${id})" 
+                                    style="background: #e67e22; color: white; border: none; padding: 10px 20px; border-radius: 30px; cursor: pointer; font-weight: 600;">
+                                🔢 Buat Nomor Surat
+                            </button>
+                        ` : ''}
+                    </div>
+                    <div style="border: 1px solid #eee; padding: 20px; max-height: 55vh; overflow-y: auto; text-align: left; background: white; border-radius: 10px;">
+                        ${currentPrintHtml}
+                    </div>
+                `;
+
+                // Tombol Cetak diklik -> Otomatis status jadi 'siap_antar'
+                if (data.status === 'menunggu' || data.status === 'diproses') {
+                    updateStatus(id, 'siap_antar');
+                }
+            } catch (error) {
+                document.getElementById('cetakContent').innerHTML = `<p style="color: red; text-align:center; padding:20px;">Gagal memuat: ${error.message}</p>`;
+            }
+        }
+
+        function printSurat() {
+            if (!currentPrintHtml) return;
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(currentPrintHtml);
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        function closeModal() {
+            document.getElementById('cetakModal').style.display = 'none';
+        }
+
+        async function manualRefresh() {
+            const btn = document.querySelector('.refresh-btn');
+            btn.innerHTML = '⌛ Meload...';
+            await loadData();
+            btn.innerHTML = '🔄 Refresh Data Cloud';
+        }
+
+        function filterAndRender() {
+            const filterStatus = document.getElementById('filterStatus').value;
+            const search = document.getElementById('searchInput').value.toLowerCase();
+
+            let filtered = [...currentData];
+
+            if (filterStatus !== 'all') {
+                filtered = filtered.filter(d => d.status === filterStatus);
+            }
+
+            if (search) {
+                filtered = filtered.filter(d =>
+                    d.nama.toLowerCase().includes(search) ||
+                    d.nik.includes(search)
+                );
+            }
+
+            // Update dashboard counts
+            document.getElementById('countMenunggu').innerText = currentData.filter(d => d.status === 'menunggu').length;
+            document.getElementById('countDiproses').innerText = currentData.filter(d => d.status === 'diproses').length;
+            document.getElementById('countSiap').innerText = currentData.filter(d => d.status === 'siap_antar').length;
+            document.getElementById('countSelesai').innerText = currentData.filter(d => d.status === 'sudah_diantar').length;
+
+            // Render table
+            const tbody = document.getElementById('tableBody');
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align: center;">Tidak ada data</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map((item, idx) => `
+                <tr>
+                    <td>${idx + 1}</td>
+                    <td>${new Date(item.tanggalPermohonan).toLocaleDateString('id-ID')}</td>
+                    <td>${item.nama}</td>
+                    <td>${item.nik}</td>
+                    <td>${item.noHp || '-'}</td>
+                    <td>${getNamaSurat(item.jenisSurat)}</td>
+                    <td>${item.pengambilan === 'antar' ? '🏍️ Antar' : '🚶 Ambil'}</td>
+                    <td>${getStatusBadge(item.status)}</td>
+                    <td>
+                        <div style="display: flex; gap: 5px;">
+                            <button class="btn btn-cetak" onclick="cetakSurat(${item.id})" title="Cetak Surat">🖨️</button>
+                            ${item.noHp ? `<button class="btn" onclick="sendWhatsApp(${item.id})" style="background: #25D366; color: white; border: none; padding: 5px 10px; border-radius: 8px; cursor: pointer;" title="Kirim WA">💬</button>` : ''}
+                            ${item.status !== 'sudah_diantar' ? `<button class="btn btn-antar" onclick="updateStatus(${item.id}, 'sudah_diantar')" title="Selesaikan">✅</button>` : ''}
+                            <button class="btn" onclick="deleteData(${item.id})" style="background: #e74c3c; color: white; border: none; padding: 5px 10px; border-radius: 8px; cursor: pointer;" title="Hapus Permanen">🗑️</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Event listeners
+        document.getElementById('filterStatus').addEventListener('change', filterAndRender);
+        document.getElementById('searchInput').addEventListener('input', filterAndRender);
+    </script>
+</body>
+
+</html>

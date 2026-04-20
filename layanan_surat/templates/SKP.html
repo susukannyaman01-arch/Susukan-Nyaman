@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Surat Keterangan Pindah</title>
+    <style>
+        @page { size: F4; margin: 8mm 20mm 15mm 20mm; }
+        body { font-family: Arial, Helvetica, sans-serif; margin: 0; padding: 0; font-size: 12pt; line-height: 1.4; }
+        .kop { text-align: center; margin-bottom: 10px; margin-top: 0; }
+        .kop-container { display: flex; align-items: center; justify-content: flex-start; gap: 15px; flex-wrap: wrap; }
+        .logo { width: 100px; height: auto; }
+        .kop-text { text-align: center; flex: 1; }
+        .kop-text h1 { font-size: 12pt; margin: 0; }
+        .kop-text h2 { font-size: 14pt; margin: 2px 0; }
+        .kop-text p { margin: 1px 0; font-size: 9pt; }
+        .garis { border-bottom: 2px solid black; margin: 5px 0; }
+        .judul { text-align: center; font-size: 14pt; font-weight: bold; margin: 15px 0 8px 0; text-decoration: underline; }
+        .nomor { text-align: center; margin-bottom: 15px; font-size: 11pt; }
+        .isi { margin-top: 10px; text-align: justify; }
+        .ttd { margin-top: 40px; width: 100%; }
+        .ttd-content { margin-left: 66%; text-align: left; }
+        .ttd-tanggal { margin-bottom: 5px; }
+        .ttd-jabatan { margin-top: 0; margin-bottom: 50px; font-weight: bold; }
+        .ttd-nama { margin-top: 0; font-weight: bold; text-decoration: underline; }
+        
+        /* TABEL UNTUK MERAPIKAN TITIK DUA */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 6px 0;
+        }
+        .data-table tr {
+            vertical-align: top;
+        }
+        .data-table td {
+            padding: 4px 0;
+            border: none;
+        }
+        .label-col {
+            width: 180px;
+            text-align: left;
+            vertical-align: top;
+            white-space: nowrap;
+        }
+        .value-col {
+            text-align: left;
+            vertical-align: top;
+        }
+        
+        .subjudul {
+            font-weight: bold;
+            margin: 15px 0 8px 0;
+            background: #f0f0f0;
+            padding: 5px;
+        }
+        
+        /* TABEL PENGIKUT */
+        .pengikut-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+        .pengikut-table th, .pengikut-table td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+            font-size: 10pt;
+        }
+        .pengikut-table th {
+            background: #f0f0f0;
+            text-align: center;
+        }
+        
+        @media print { body { margin: 0; padding: 0; } }
+    </style>
+</head>
+<body>
+    <div class="kop">
+        <div class="kop-container">
+            <img src="logo-desa.png" alt="Logo Desa Susukan" class="logo">
+            <div class="kop-text">
+                <h1>PEMERINTAH KABUPATEN CIREBON</h1>
+                <h2>KECAMATAN SUSUKAN</h2>
+                <h2>DESA SUSUKAN</h2>
+                <p>Jl. Ki Bagus Rangin No.01 | Email: susukanyaman01@gmail.com | Kode Pos 45166</p>
+            </div>
+        </div>
+    </div>
+    <div class="garis"></div>
+
+    <div class="judul">SURAT KETERANGAN PINDAH</div>
+    <div class="nomor">Nomor : 400.10.2.2/{nomor_surat} -TUM</div>
+
+    <div class="isi">
+        <div class="subjudul">I. DATA ASAL</div>
+        <table class="data-table">
+            <tr><td class="label-col">No. KK</td><td class="value-col">: {no_kk}</td></tr>
+            <tr><td class="label-col">Nama Lengkap</td><td class="value-col">: {nama_pindah}</td></tr>
+            <tr><td class="label-col">Jenis Kelamin</td><td class="value-col">: {jenis_kelamin_pindah}</td></tr>
+            <tr><td class="label-col">Tempat, Tanggal Lahir</td><td class="value-col">: {tempat_lahir_pindah}, {tanggal_lahir_pindah}</td></tr>
+            <tr><td class="label-col">Agama</td><td class="value-col">: {agama_pindah}</td></tr>
+            <tr><td class="label-col">Status Perkawinan</td><td class="value-col">: {status_perkawinan_pindah}</td></tr>
+            <tr><td class="label-col">Pekerjaan</td><td class="value-col">: {pekerjaan_pindah}</td></tr>
+            <tr><td class="label-col">Pendidikan</td><td class="value-col">: {pendidikan_pindah}</td></tr>
+        </table>
+
+        <div class="subjudul">II. DATA KEPINDAHAN</div>
+        <table class="data-table">
+            <tr><td class="label-col">Pindah Ke</td><td class="value-col">: Dusun {pindah_dusun} RT {pindah_rt} RW {pindah_rw}</td></tr>
+            <tr><td class="label-col">Desa/Kelurahan</td><td class="value-col">: {pindah_desa}</td></tr>
+            <tr><td class="label-col">Kecamatan</td><td class="value-col">: {pindah_kecamatan}</td></tr>
+            <tr><td class="label-col">Kabupaten/Kota</td><td class="value-col">: {pindah_kabupaten}</td></tr>
+            <tr><td class="label-col">Provinsi</td><td class="value-col">: {pindah_provinsi}</td></tr>
+            <tr><td class="label-col">Tanggal Pindah</td><td class="value-col">: {tanggal_pindah}</td></tr>
+            <tr><td class="label-col">Alasan Pindah</td><td class="value-col">: {alasan_pindah}</td></tr>
+            <tr><td class="label-col">Jumlah Pengikut</td><td class="value-col">: {jumlah_pengikut} orang</td></tr>
+        </table>
+
+        <div class="subjudul">III. DATA PENGIKUT</div>
+        <table class="pengikut-table">
+            <thead>
+                <tr><th>No</th><th>Nama</th><th>Jenis Kelamin</th><th>Tgl Lahir</th><th>Status Perkawinan</th><th>NIK</th></tr>
+            </thead>
+            <tbody>
+                {pengikut_rows}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="ttd">
+        <div class="ttd-content">
+            <div class="ttd-tanggal">Susukan, {tanggal_surat}</div>
+            <div class="ttd-jabatan">KUWU SUSUKAN</div>
+            <div class="ttd-nama">SAEFUDIN ADIANSYAH, SE</div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "Susukan Nyaman - Desa Digital",
+  "short_name": "SusukanNyaman",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0B3D3D",
+  "theme_color": "#0B3D3D",
+  "description": "Portal Layanan, Bantuan, dan Keluhan Desa Susukan",
+  "icons": [
+    {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Seal_of_Cirebon_Regency.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

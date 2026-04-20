@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>SiCepatDesa - Permohonan Surat Online</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #e6f7f5 0%, #d1f0ec 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #0f3d3d 0%, #1a6b6b 100%);
+            border-radius: 24px;
+            padding: 24px 20px;
+            margin-bottom: 24px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+        }
+
+        .logo-img {
+            width: 80px; /* Sedikit diperbesar karena vertikal */
+            height: auto;
+            max-height: 80px;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+            margin-bottom: 12px; /* Jarak ke teks di bawahnya */
+        }
+
+        .header .nama-desa {
+            font-size: 1.6rem; 
+            font-weight: 800;
+            margin-bottom: 2px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            letter-spacing: 0.5px;
+        }
+
+        .header .kecamatan {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 8px;
+            font-weight: 400;
+        }
+
+        .layanan-badge {
+            background: rgba(255,255,255,0.2);
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            margin-top: 10px;
+        }
+
+        .tagline {
+            font-size: 0.85rem;
+            margin-top: 8px;
+            opacity: 0.95;
+        }
+
+        /* Card Form */
+        .form-card {
+            background: white;
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .form-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #0f3d3d;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #d1f0ec;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            color: #1a4a4a;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .form-group label .required {
+            color: #e53935;
+            margin-left: 4px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 16px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.2s ease;
+            background: #fafafa;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #1a6b6b;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(26,107,107,0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        /* Group section */
+        .form-section {
+            background: #f8fbf9;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 24px;
+            border: 1px solid #e0ebe6;
+        }
+
+        .form-section h3 {
+            color: #0f3d3d;
+            font-size: 1rem;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #d1f0ec;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Statis Desa */
+        .statis-desa {
+            background: #eef7f5;
+            padding: 12px 16px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+            color: #0f3d3d;
+            border-left: 4px solid #1a6b6b;
+        }
+
+        /* Radio Group */
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            padding: 12px 20px;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 50px;
+            transition: all 0.2s;
+            background: #fafafa;
+        }
+
+        .radio-option.selected {
+            border-color: #1a6b6b;
+            background: #e6f7f5;
+        }
+
+        .radio-option input {
+            width: 18px;
+            height: 18px;
+            margin: 0;
+            accent-color: #1a6b6b;
+        }
+
+        .dynamic-field {
+            display: none;
+            margin-top: 16px;
+            padding: 16px;
+            background: #eef7f5;
+            border-radius: 20px;
+            border-left: 4px solid #1a6b6b;
+        }
+
+        .dynamic-field.show {
+            display: block;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, #1a6b6b 0%, #0f3d3d 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: transform 0.1s, box-shadow 0.2s;
+            margin-top: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-submit:hover {
+            transform: scale(1.01);
+            box-shadow: 0 10px 20px -5px rgba(26,107,107,0.3);
+        }
+
+        .btn-submit:active {
+            transform: scale(0.98);
+        }
+
+        .info-footer {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #1a6b6b;
+            margin-top: 20px;
+        }
+
+        .snackbar {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            display: none;
+            z-index: 1000;
+            white-space: nowrap;
+        }
+
+        .snackbar.success {
+            background: #1a6b6b;
+        }
+
+        .snackbar.error {
+            background: #c62828;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 0;
+            }
+            .form-card {
+                padding: 20px;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            .header .nama-desa {
+                font-size: 1.3rem;
+            }
+            .snackbar {
+                white-space: normal;
+                text-align: center;
+                max-width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <img src="templates/logo-desa.png" alt="Logo Desa" class="logo-img">
+            <div class="nama-desa">PEMERINTAH DESA SUSUKAN</div>
+            <div class="kecamatan">Kecamatan Susukan - Kabupaten Cirebon</div>
+            <div class="layanan-badge">📋 Layanan Surat Desa Online</div>
+            <div class="tagline">✨ Klik, Isi, Langsung Proses ✨</div>
+        </div>
+
+        <!-- Form Card -->
+        <div class="form-card">
+            <div class="form-title">
+                📝 Form Permohonan Surat
+            </div>
+
+            <form id="suratForm">
+                <!-- Data Pemohon (Data Diri) -->
+                <div class="form-section">
+                    <h3>👤 Data Pemohon</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>NIK <span class="required">*</span></label>
+                            <input type="text" id="nik" placeholder="16 digit NIK" maxlength="16" required>
+                        </div>
+                        <div class="form-group">
+                            <label>No. KK <span class="required">*</span></label>
+                            <input type="text" id="noKK" placeholder="16 digit No KK" maxlength="16" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Nama Lengkap <span class="required">*</span></label>
+                        <input type="text" id="nama" placeholder="Sesuai KTP" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Jenis Kelamin <span class="required">*</span></label>
+                            <select id="jenisKelaminPemohon" required>
+                                <option value="">-- Pilih --</option>
+                                <option value="Laki-laki">Laki-laki</option>
+                                <option value="Perempuan">Perempuan</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Tempat Lahir</label>
+                            <input type="text" id="tempatLahirPemohon" placeholder="Contoh: Cirebon">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tanggal Lahir</label>
+                            <input type="date" id="tanggalLahirPemohon">
+                        </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Dusun <span class="required">*</span></label>
+                            <input type="text" id="dusun" placeholder="Contoh: Dusun Krajan" required>
+                        </div>
+                        <div class="form-group">
+                            <label>RT</label>
+                            <input type="text" id="rt" placeholder="Contoh: 02">
+                        </div>
+                        <div class="form-group">
+                            <label>RW</label>
+                            <input type="text" id="rw" placeholder="Contoh: 03">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Status Perkawinan</label>
+                            <select id="statusPerkawinanPemohon" required>
+                                <option value="">-- Pilih --</option>
+                                <option value="Kawin">Kawin</option>
+                                <option value="Belum Kawin">Belum Kawin</option>
+                                <option value="Cerai Hidup">Cerai Hidup</option>
+                                <option value="Cerai Mati">Cerai Mati</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Pekerjaan</label>
+                            <input type="text" id="pekerjaanPemohon" placeholder="Contoh: Petani, Wiraswasta, PNS">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>No. HP/WA <span class="required">*</span></label>
+                        <input type="tel" id="noHp" placeholder="0812xxxx" required>
+                    </div>
+                </div>
+
+                <!-- Alamat Statis -->
+                <div class="statis-desa">
+                    📍 <strong>Alamat Domisili:</strong> Dusun <span id="dusunDisplay">-</span>, RT <span id="rtDisplay">-</span> / RW <span id="rwDisplay">-</span>, Desa Susukan, Kecamatan Susukan, Kabupaten Cirebon
+                </div>
+
+                <!-- Pilih Jenis Surat -->
+                <div class="form-group">
+                    <label>Pilih Jenis Surat <span class="required">*</span></label>
+                    <select id="jenisSurat" required>
+                        <option value="">-- Pilih Jenis Surat --</option>
+                    </select>
+                </div>
+
+                <!-- Dynamic Fields Container (form akan muncul di sini) -->
+                <div id="dynamicFieldsContainer"></div>
+                        <!-- Container untuk Ahli Waris (dinamis) -->
+                <div id="ahliWarisContainer" style="display: none;">
+                    <div class="form-section">
+                        <h3>👨‍👩‍👧‍👦 Daftar Ahli Waris</h3>
+                        <div id="ahliWarisList">
+                            <div class="ahliwaris-row" data-index="0">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                    <strong>Ahli Waris ke-1</strong>
+                                    <button type="button" class="btn-hapus-ahli" style="background: #dc3545; color: white; border: none; padding: 5px 12px; border-radius: 8px; cursor: pointer;">🗑️ Hapus</button>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Nama Ahli Waris</label>
+                                        <input type="text" class="ahli-nama" placeholder="Nama lengkap">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Hubungan Keluarga</label>
+                                        <select class="ahli-hubungan">
+                                            <option value="">-- Pilih --</option>
+                                            <option value="Istri">Istri</option>
+                                            <option value="Suami">Suami</option>
+                                            <option value="Anak">Anak</option>
+                                            <option value="Ibu">Ibu</option>
+                                            <option value="Ayah">Ayah</option>
+                                            <option value="Saudara">Saudara</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Tanggal Lahir</label>
+                                        <input type="date" class="ahli-tglLahir">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Pekerjaan</label>
+                                        <input type="text" class="ahli-pekerjaan" placeholder="Contoh: Petani">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Tempat Tinggal (Desa)</label>
+                                        <input type="text" class="ahli-tempat" placeholder="Contoh: Susukan">
+                                    </div>
+                                </div>
+                                <hr style="margin: 16px 0;">
+                            </div>
+                        </div>
+                        <button type="button" id="tambahAhliWaris" style="background: #1a6b6b; color: white; border: none; padding: 10px 20px; border-radius: 8px; margin-top: 10px; cursor: pointer;">➕ Tambah Ahli Waris</button>
+                    </div>
+                </div>
+                                               <!-- Container untuk Pengikut Pindah (dinamis) -->
+                <div id="pengikutContainer" style="display: none;">
+                    <div class="form-section">
+                        <h3>👨‍👩‍👧‍👦 Daftar Pengikut (Keluarga yang ikut pindah)</h3>
+                        <div id="pengikutList">
+                            <div class="pengikut-row" data-index="0">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                    <strong>Pengikut ke-1</strong>
+                                    <button type="button" class="btn-hapus-pengikut" style="background: #dc3545; color: white; border: none; padding: 5px 12px; border-radius: 8px; cursor: pointer;">🗑️ Hapus</button>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Nama Lengkap</label>
+                                        <input type="text" class="pengikut-nama" placeholder="Nama lengkap">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Jenis Kelamin</label>
+                                        <select class="pengikut-jk">
+                                            <option value="">-- Pilih --</option>
+                                            <option value="Laki-laki">Laki-laki</option>
+                                            <option value="Perempuan">Perempuan</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Tanggal Lahir</label>
+                                        <input type="date" class="pengikut-tglLahir">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Status Perkawinan</label>
+                                        <select class="pengikut-status">
+                                            <option value="">-- Pilih --</option>
+                                            <option value="Kawin">Kawin</option>
+                                            <option value="Belum Kawin">Belum Kawin</option>
+                                            <option value="Duda">Duda</option>
+                                            <option value="Janda">Janda</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>NIK</label>
+                                        <input type="text" class="pengikut-nik" placeholder="16 digit NIK" maxlength="16">
+                                    </div>
+                                </div>
+                                <hr style="margin: 16px 0;">
+                            </div>
+                        </div>
+                        <button type="button" id="tambahPengikut" style="background: #1a6b6b; color: white; border: none; padding: 10px 20px; border-radius: 8px; margin-top: 10px; cursor: pointer;">➕ Tambah Pengikut</button>
+                    </div>
+                </div>
+
+                <!-- Container untuk Kartu Keluarga Sementara (dinamis) -->
+                <div id="kksContainer" style="display: none;">
+                    <div class="form-section">
+                        <h3>👨‍👩‍👧‍👦 Data Anggota Keluarga (KKS)</h3>
+                        <p style="font-size: 0.85rem; color: #666; margin-bottom: 15px;">Penting: Mohon isi data anggota keluarga secara berurutan sesuai aturan Kartu Keluarga.</p>
+                        <div id="kksList">
+                            <!-- Template KKS Row akan disuntik dari Javascript -->
+                        </div>
+                        <button type="button" id="tambahKKS" style="background: #1a6b6b; color: white; border: none; padding: 10px 20px; border-radius: 8px; margin-top: 10px; cursor: pointer;">➕ Tambah Anggota</button>
+                    </div>
+                </div>
+
+                <!-- Cara Pengambilan -->
+                <div class="form-section">
+                    <h3>📬 Cara Pengambilan Surat</h3>
+                    <div class="radio-group" id="pengambilanGroup">
+                        <label class="radio-option" id="radioAntarLabel">
+                            <input type="radio" name="pengambilan" value="antar" id="radioAntar">
+                            <span>🏍️ Antar ke Rumah</span>
+                        </label>
+                        <label class="radio-option" id="radioAmbilLabel">
+                            <input type="radio" name="pengambilan" value="ambil" id="radioAmbil" checked>
+                            <span>🚶 Ambil Sendiri ke Kantor Desa</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Alamat Antar (dynamic) -->
+                <div class="dynamic-field" id="alamatAntarField">
+                    <div class="form-group">
+                        <label>Alamat Lengkap untuk Diantar <span class="required">*</span></label>
+                        <textarea id="alamatAntar" rows="2" placeholder="Isi alamat yang mudah ditemukan petugas"></textarea>
+                        <small style="color: #1a6b6b; display: block; margin-top: 5px;">📌 Pastikan alamat jelas dan nomor HP aktif</small>
+                    </div>
+                </div>
+
+                <div style="background: #eef7f5; padding: 12px 16px; border-radius: 16px; margin: 16px 0; font-size: 0.8rem; color: #0f3d3d;">
+                    ℹ️ <strong>Informasi:</strong> Surat akan diproses paling lambat 1x24 jam. Jika ambil sendiri, silakan datang ke Kantor Desa setelah mendapat notifikasi.
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    📨 KIRIM PERMOHONAN
+                </button>
+            </form>
+        </div>
+
+        <div class="info-footer">
+            © 2026 Pemerintah Desa Susukan • Layanan Resmi • Surat Distempel & Ditandatangani
+        </div>
+    </div>
+
+    <div id="snackbar" class="snackbar"></div>
+
+    <script src="config.js"></script>
+    <script>
+        // ========================
+        // UPDATE TAMPILAN ALAMAT STATIS
+        // ========================
+        function updateAlamatStatis() {
+            const dusun = document.getElementById('dusun').value || '-';
+            const rt = document.getElementById('rt').value || '-';
+            const rw = document.getElementById('rw').value || '-';
+            document.getElementById('dusunDisplay').textContent = dusun;
+            document.getElementById('rtDisplay').textContent = rt;
+            document.getElementById('rwDisplay').textContent = rw;
+        }
+
+        document.getElementById('dusun').addEventListener('input', updateAlamatStatis);
+        document.getElementById('rt').addEventListener('input', updateAlamatStatis);
+        document.getElementById('rw').addEventListener('input', updateAlamatStatis);
+        updateAlamatStatis();
+
+        // ========================
+        // POPULATE DROPDOWN JENIS SURAT
+        // ========================
+        const jenisSuratSelect = document.getElementById('jenisSurat');
+        
+        function populateJenisSurat() {
+            jenisSuratSelect.innerHTML = '<option value="">-- Pilih Jenis Surat --</option>';
+            daftarSurat.forEach(surat => {
+                const option = document.createElement('option');
+                option.value = surat.kode;
+                option.textContent = surat.nama;
+                jenisSuratSelect.appendChild(option);
+            });
+        }
+        populateJenisSurat();
+
+        // ========================
+        // GENERATE FORM DINAMIS BERDASARKAN JENIS SURAT
+        // ========================
+        const dynamicContainer = document.getElementById('dynamicFieldsContainer');
+
+        function generateFormByJenisSurat(kodeSurat) {
+            const surat = daftarSurat.find(s => s.kode === kodeSurat);
+            if (!surat || !surat.fields) {
+                dynamicContainer.innerHTML = '';
+                return;
+            }
+
+            // Kelompokkan field berdasarkan group
+            const grouped = {};
+            surat.fields.forEach(field => {
+                const group = field.group || 'Data Surat';
+                if (!grouped[group]) grouped[group] = [];
+                grouped[group].push(field);
+            });
+
+            let html = '';
+            for (const [groupName, fields] of Object.entries(grouped)) {
+                html += `<div class="form-section"><h3>📋 ${groupName}</h3>`;
+                
+                for (const field of fields) {
+                    const requiredMark = field.required ? '<span class="required">*</span>' : '';
+                    
+                    if (field.type === 'textarea') {
+                        html += `
+                            <div class="form-group">
+                                <label>${field.label} ${requiredMark}</label>
+                                <textarea id="${field.name}" rows="3" placeholder="${field.placeholder || ''}" ${field.required ? 'required' : ''}></textarea>
+                            </div>
+                        `;
+                    } 
+                    else if (field.type === 'select') {
+                        let optionsHtml = '<option value="">-- Pilih --</option>';
+                        if (field.options) {
+                            field.options.forEach(opt => {
+                                optionsHtml += `<option value="${opt}">${opt}</option>`;
+                            });
+                        }
+                        html += `
+                            <div class="form-group">
+                                <label>${field.label} ${requiredMark}</label>
+                                <select id="${field.name}" ${field.required ? 'required' : ''}>
+                                    ${optionsHtml}
+                                </select>
+                            </div>
+                        `;
+                    }
+                    else {
+                        html += `
+                            <div class="form-group">
+                                <label>${field.label} ${requiredMark}</label>
+                                <input type="${field.type}" id="${field.name}" placeholder="${field.placeholder || ''}" ${field.maxlength ? `maxlength="${field.maxlength}"` : ''} ${field.required ? 'required' : ''}>
+                            </div>
+                        `;
+                    }
+                }
+                html += `</div>`;
+            }
+            
+            dynamicContainer.innerHTML = html;
+        }
+
+        jenisSuratSelect.addEventListener('change', (e) => {
+            generateFormByJenisSurat(e.target.value);
+            updateAhliWarisVisibility();
+            updatePengikutVisibility();  // <-- TAMBAHKAN INI
+            updateKKSVisibility();
+        });
+
+        // ========================
+        // RADIO BUTTON PENGAMBILAN
+        // ========================
+        const radioAntar = document.getElementById('radioAntar');
+        const radioAmbil = document.getElementById('radioAmbil');
+        const alamatAntarField = document.getElementById('alamatAntarField');
+        const radioAntarLabel = document.getElementById('radioAntarLabel');
+        const radioAmbilLabel = document.getElementById('radioAmbilLabel');
+
+        function updateRadioStyle() {
+            if (radioAntar.checked) {
+                radioAntarLabel.classList.add('selected');
+                radioAmbilLabel.classList.remove('selected');
+                alamatAntarField.classList.add('show');
+                document.getElementById('alamatAntar').required = true;
+            } else {
+                radioAmbilLabel.classList.add('selected');
+                radioAntarLabel.classList.remove('selected');
+                alamatAntarField.classList.remove('show');
+                document.getElementById('alamatAntar').required = false;
+            }
+        }
+
+        radioAntar.addEventListener('change', updateRadioStyle);
+        radioAmbil.addEventListener('change', updateRadioStyle);
+        updateRadioStyle();
+// ========================
+// DINAMIS AHLI WARIS
+// ========================
+let ahliWarisCount = 1;
+
+function updateAhliWarisVisibility() {
+    const jenisSurat = document.getElementById('jenisSurat').value;
+    const ahliWarisContainer = document.getElementById('ahliWarisContainer');
+    if (jenisSurat === 'SKAW') {
+        ahliWarisContainer.style.display = 'block';
+    } else {
+        ahliWarisContainer.style.display = 'none';
+    }
+}
+
+function getAhliWarisData() {
+    const rows = document.querySelectorAll('#ahliWarisList .ahliwaris-row');
+    const ahliWarisList = [];
+    rows.forEach((row, idx) => {
+        const nama = row.querySelector('.ahli-nama')?.value || '';
+        const hubungan = row.querySelector('.ahli-hubungan')?.value || '';
+        const tglLahir = row.querySelector('.ahli-tglLahir')?.value || '';
+        const pekerjaan = row.querySelector('.ahli-pekerjaan')?.value || '';
+        const tempat = row.querySelector('.ahli-tempat')?.value || '';
+        if (nama && hubungan) {
+            ahliWarisList.push({ nama, hubungan, tglLahir, pekerjaan, tempat });
+        }
+    });
+    return ahliWarisList;
+}
+
+document.getElementById('tambahAhliWaris')?.addEventListener('click', () => {
+    const list = document.getElementById('ahliWarisList');
+    const newIndex = ahliWarisCount++;
+    const newRow = document.createElement('div');
+    newRow.className = 'ahliwaris-row';
+    newRow.setAttribute('data-index', newIndex);
+    newRow.innerHTML = `
+        <div class="form-row">
+            <div class="form-group">
+                <label>Nama Ahli Waris <span class="required">*</span></label>
+                <input type="text" class="ahli-nama" placeholder="Nama lengkap" required>
+            </div>
+            <div class="form-group">
+                <label>Hubungan Keluarga <span class="required">*</span></label>
+                <select class="ahli-hubungan" required>
+                    <option value="">-- Pilih --</option>
+                    <option value="Istri">Istri</option>
+                    <option value="Suami">Suami</option>
+                    <option value="Anak">Anak</option>
+                    <option value="Ibu">Ibu</option>
+                    <option value="Ayah">Ayah</option>
+                    <option value="Saudara">Saudara</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Tanggal Lahir</label>
+                <input type="date" class="ahli-tglLahir">
+            </div>
+            <div class="form-group">
+                <label>Pekerjaan</label>
+                <input type="text" class="ahli-pekerjaan" placeholder="Contoh: Petani">
+            </div>
+            <div class="form-group">
+                <label>Tempat Tinggal (Desa)</label>
+                <input type="text" class="ahli-tempat" placeholder="Contoh: Susukan">
+            </div>
+        </div>
+        <button type="button" class="btn-hapus-ahli" style="background: #dc3545; color: white; border: none; padding: 8px 16px; border-radius: 8px; margin-bottom: 16px; cursor: pointer;">🗑️ Hapus Ahli Waris</button>
+        <hr style="margin: 16px 0;">
+    `;
+    list.appendChild(newRow);
+    attachHapusEvent(newRow);
+});
+// ========================
+// DINAMIS PENGIKUT PINDAH
+// ========================
+let pengikutCount = 1;
+
+function updatePengikutVisibility() {
+    const jenisSurat = document.getElementById('jenisSurat').value;
+    const pengikutContainer = document.getElementById('pengikutContainer');
+    if (jenisSurat === 'SKP') {
+        pengikutContainer.style.display = 'block';
+    } else {
+        pengikutContainer.style.display = 'none';
+    }
+}
+
+function getPengikutData() {
+    const rows = document.querySelectorAll('#pengikutList .pengikut-row');
+    const pengikutList = [];
+    rows.forEach((row, idx) => {
+        const nama = row.querySelector('.pengikut-nama')?.value || '';
+        const jk = row.querySelector('.pengikut-jk')?.value || '';
+        const tglLahir = row.querySelector('.pengikut-tglLahir')?.value || '';
+        const status = row.querySelector('.pengikut-status')?.value || '';
+        const nik = row.querySelector('.pengikut-nik')?.value || '';
+        if (nama) {
+            pengikutList.push({ nama, jk, tglLahir, status, nik });
+        }
+    });
+    return pengikutList;
+}
+
+function attachHapusPengikutEvent(row) {
+    const btn = row.querySelector('.btn-hapus-pengikut');
+    if (btn) {
+        btn.addEventListener('click', () => {
+            row.remove();
+            updatePengikutNumbers();
+        });
+    }
+}
+
+function updatePengikutNumbers() {
+    const rows = document.querySelectorAll('#pengikutList .pengikut-row');
+    rows.forEach((row, idx) => {
+        const strongEl = row.querySelector('strong');
+        if (strongEl) strongEl.textContent = `Pengikut ke-${idx + 1}`;
+    });
+}
+
+document.getElementById('tambahPengikut')?.addEventListener('click', () => {
+    const list = document.getElementById('pengikutList');
+    const newIndex = pengikutCount++;
+    const newRow = document.createElement('div');
+    newRow.className = 'pengikut-row';
+    newRow.setAttribute('data-index', newIndex);
+    newRow.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <strong>Pengikut ke-${pengikutCount}</strong>
+            <button type="button" class="btn-hapus-pengikut" style="background: #dc3545; color: white; border: none; padding: 5px 12px; border-radius: 8px; cursor: pointer;">🗑️ Hapus</button>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Nama Lengkap</label>
+                <input type="text" class="pengikut-nama" placeholder="Nama lengkap">
+            </div>
+            <div class="form-group">
+                <label>Jenis Kelamin</label>
+                <select class="pengikut-jk">
+                    <option value="">-- Pilih --</option>
+                    <option value="Laki-laki">Laki-laki</option>
+                    <option value="Perempuan">Perempuan</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Tanggal Lahir</label>
+                <input type="date" class="pengikut-tglLahir">
+            </div>
+            <div class="form-group">
+                <label>Status Perkawinan</label>
+                <select class="pengikut-status">
+                    <option value="">-- Pilih --</option>
+                    <option value="Kawin">Kawin</option>
+                    <option value="Belum Kawin">Belum Kawin</option>
+                    <option value="Duda">Duda</option>
+                    <option value="Janda">Janda</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>NIK</label>
+                <input type="text" class="pengikut-nik" placeholder="16 digit NIK" maxlength="16">
+            </div>
+        </div>
+        <hr style="margin: 16px 0;">
+    `;
+    list.appendChild(newRow);
+    attachHapusPengikutEvent(newRow);
+    updatePengikutNumbers();
+});
+
+// Attach event ke row awal
+document.querySelectorAll('.pengikut-row').forEach(row => attachHapusPengikutEvent(row));
+
+// ========================
+// DINAMIS KARTU KELUARGA SEMENTARA (KKS)
+// ========================
+let kksCount = 1;
+
+function updateKKSVisibility() {
+    const jenisSurat = document.getElementById('jenisSurat').value;
+    const kksContainer = document.getElementById('kksContainer');
+    if (jenisSurat === 'SKKS') {
+        kksContainer.style.display = 'block';
+    } else {
+        kksContainer.style.display = 'none';
+    }
+}
+
+function getKKSData() {
+    const rows = document.querySelectorAll('#kksList .kks-row');
+    const kksList = [];
+    rows.forEach((row, idx) => {
+        const d = {
+            nama: row.querySelector('.kks-nama')?.value || '',
+            nik: row.querySelector('.kks-nik')?.value || '',
+            jk: row.querySelector('.kks-jk')?.value || '',
+            tempat: row.querySelector('.kks-tempat')?.value || '',
+            tgl: row.querySelector('.kks-tgl')?.value || '',
+            agama: row.querySelector('.kks-agama')?.value || '',
+            pend: row.querySelector('.kks-pend')?.value || '',
+            pek: row.querySelector('.kks-pek')?.value || '',
+            goldar: row.querySelector('.kks-goldar')?.value || '',
+            status: row.querySelector('.kks-status')?.value || '',
+            tglkawin: row.querySelector('.kks-tglkawin')?.value || '',
+            shdk: row.querySelector('.kks-shdk')?.value || '',
+            wn: row.querySelector('.kks-wn')?.value || '',
+            paspor: row.querySelector('.kks-paspor')?.value || '',
+            kitas: row.querySelector('.kks-kitas')?.value || '',
+            ayah: row.querySelector('.kks-ayah')?.value || '',
+            ibu: row.querySelector('.kks-ibu')?.value || ''
+        };
+        if (d.nama) kksList.push(d);
+    });
+    return kksList;
+}
+
+function attachHapusKKSEvent(row) {
+    const btn = row.querySelector('.btn-hapus-kks');
+    if (btn) {
+        btn.addEventListener('click', () => {
+            row.remove();
+            updateKKSNumbers();
+        });
+    }
+}
+
+function updateKKSNumbers() {
+    const rows = document.querySelectorAll('#kksList .kks-row');
+    rows.forEach((row, idx) => {
+        const strongEl = row.querySelector('.kks-title');
+        if (strongEl) strongEl.textContent = `Anggota ke-${idx + 1}`;
+    });
+}
+
+document.getElementById('tambahKKS')?.addEventListener('click', () => {
+    const list = document.getElementById('kksList');
+    // Batasi maksimum 10 anggota sesuai template
+    if(document.querySelectorAll('#kksList .kks-row').length >= 10) {
+        alert("Maksimal 10 anggota keluarga untuk satu blangko KKS!");
+        return;
+    }
+    const newIndex = kksCount++;
+    const newRow = document.createElement('div');
+    newRow.className = 'kks-row';
+    newRow.setAttribute('data-index', newIndex);
+    newRow.style.padding = "15px";
+    newRow.style.border = "1px solid #ccc";
+    newRow.style.borderRadius = "8px";
+    newRow.style.marginBottom = "15px";
+    newRow.style.background = "#fcfcfc";
+    
+    newRow.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; background: #eee; padding: 5px 10px; border-radius: 5px;">
+            <strong class="kks-title">Anggota ke-${newIndex}</strong>
+            <button type="button" class="btn-hapus-kks" style="background: #dc3545; color: white; border: none; padding: 5px 12px; border-radius: 8px; cursor: pointer;">🗑️ Hapus</button>
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group"><label>Nama Lengkap</label><input type="text" class="kks-nama" placeholder="Sesuai KTP/Akte"></div>
+            <div class="form-group"><label>NIK</label><input type="text" class="kks-nik" placeholder="Ketik NIK" maxlength="16"></div>
+        </div>
+        <div class="form-row">
+            <div class="form-group"><label>Jenis Kelamin</label><select class="kks-jk"><option value="">-- Pilih --</option><option value="LAKI-LAKI">LAKI-LAKI</option><option value="PEREMPUAN">PEREMPUAN</option></select></div>
+            <div class="form-group"><label>Tempat Lahir</label><input type="text" class="kks-tempat" placeholder="Contoh: Cirebon"></div>
+            <div class="form-group"><label>Tanggal Lahir</label><input type="date" class="kks-tgl"></div>
+        </div>
+        <div class="form-row">
+            <div class="form-group"><label>Agama</label><input type="text" class="kks-agama" placeholder="Contoh: Islam"></div>
+            <div class="form-group"><label>Pendidikan</label><input type="text" class="kks-pend" placeholder="Contoh: SLTA/Sederajat"></div>
+            <div class="form-group"><label>Pekerjaan</label><input type="text" class="kks-pek" placeholder="Contoh: Petani"></div>
+        </div>
+        <div class="form-row">
+            <div class="form-group"><label>Golongan Darah</label><select class="kks-goldar"><option value="-">Tidak Tahu</option><option value="A">A</option><option value="B">B</option><option value="AB">AB</option><option value="O">O</option></select></div>
+        </div>
+        <div class="form-row">
+            <div class="form-group"><label>Status Perkawinan</label><select class="kks-status"><option value="">-- Pilih --</option><option value="KAWIN TERCATAT">KAWIN TERCATAT</option><option value="KAWIN BELUM TERCATAT">KAWIN BELUM TERCATAT</option><option value="BELUM KAWIN">BELUM KAWIN</option><option value="CERAI HIDUP">CERAI HIDUP</option><option value="CERAI MATI">CERAI MATI</option></select></div>
+            <div class="form-group"><label>Tgl Perkawinan</label><input type="text" class="kks-tglkawin" placeholder="-"></div>
+            <div class="form-group"><label>Hubungan Keluarga</label><select class="kks-shdk"><option value="">-- Pilih --</option><option value="KEPALA KELUARGA">KEPALA KELUARGA</option><option value="ISTRI">ISTRI</option><option value="ANAK">ANAK</option><option value="FAMILI LAIN">FAMILI LAIN</option></select></div>
+        </div>
+        <div class="form-row">
+            <div class="form-group"><label>Nama Ayah</label><input type="text" class="kks-ayah" placeholder="Ayah Kandung"></div>
+            <div class="form-group"><label>Nama Ibu</label><input type="text" class="kks-ibu" placeholder="Ibu Kandung"></div>
+        </div>
+        <div class="form-group">
+            <label>Info Lainnya (Kosongi jika tidak ada)</label>
+            <div style="display:flex; gap:10px;">
+                <input type="text" class="kks-wn" placeholder="Warga Negara (WNI/WNA)" value="WNI" style="flex:1;">
+                <input type="text" class="kks-paspor" placeholder="No. Paspor" style="flex:1;">
+                <input type="text" class="kks-kitas" placeholder="No. KITAS" style="flex:1;">
+            </div>
+        </div>
+    `;
+    list.appendChild(newRow);
+    attachHapusKKSEvent(newRow);
+    updateKKSNumbers();
+});
+
+// Update visibility saat jenis surat berubah (panggil di dalam event listener jenisSurat)
+// Tambahkan ini ke dalam event listener jenisSurat:
+// updatePengikutVisibility();
+// updateAhliWarisVisibility();
+// updateKKSVisibility();
+
+function attachHapusEvent(row) {
+    const btn = row.querySelector('.btn-hapus-ahli');
+    if (btn) {
+        btn.addEventListener('click', () => {
+            row.remove();
+        });
+    }
+}
+
+// Attach event ke row awal
+document.querySelectorAll('.ahliwaris-row').forEach(row => attachHapusEvent(row));
+
+// Panggil updateAhliWarisVisibility saat jenis surat berubah
+const originalGenerate = generateFormByJenisSurat;
+window.generateFormByJenisSurat = function(kodeSurat) {
+    originalGenerate(kodeSurat);
+    updateAhliWarisVisibility();
+};
+        // ========================
+        // SHOW MESSAGE
+        // ========================
+        function showMessage(text, isError = false) {
+            const snackbar = document.getElementById('snackbar');
+            snackbar.textContent = text;
+            snackbar.className = 'snackbar ' + (isError ? 'error' : 'success');
+            snackbar.style.display = 'block';
+            setTimeout(() => {
+                snackbar.style.display = 'none';
+            }, 4000);
+        }
+
+        // ========================
+        // SUBMIT FORM
+        // ========================
+        document.getElementById('suratForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Validasi dasar
+            const nik = document.getElementById('nik').value.trim();
+            const noKK = document.getElementById('noKK').value.trim();
+            const nama = document.getElementById('nama').value.trim();
+            const dusun = document.getElementById('dusun').value.trim();
+            const noHp = document.getElementById('noHp').value.trim();
+            const jenisSuratKode = document.getElementById('jenisSurat').value;
+            
+            if (!nik || !noKK || !nama || !dusun || !noHp || !jenisSuratKode) {
+                showMessage('⚠️ Mohon lengkapi data pemohon yang wajib diisi', true);
+                return;
+            }
+
+            if (nik.length !== 16) {
+                showMessage('⚠️ NIK harus 16 digit', true);
+                return;
+            }
+
+            if (noKK.length !== 16) {
+                showMessage('⚠️ No KK harus 16 digit', true);
+                return;
+            }
+
+            const pengambilan = radioAntar.checked ? 'antar' : 'ambil';
+            const alamatAntar = document.getElementById('alamatAntar')?.value.trim() || '';
+
+            if (pengambilan === 'antar' && !alamatAntar) {
+                showMessage('⚠️ Alamat untuk antar wajib diisi', true);
+                return;
+            }
+            // Di dalam fungsi submit, setelah validasi dasar, tambahkan:
+
+// Validasi khusus untuk Ahli Waris (SKAW)
+if (jenisSuratKode === 'SKAW') {
+    const ahliWarisRows = document.querySelectorAll('#ahliWarisList .ahliwaris-row');
+    let ahliWarisValid = true;
+    ahliWarisRows.forEach((row, idx) => {
+        const nama = row.querySelector('.ahli-nama')?.value.trim();
+        const hubungan = row.querySelector('.ahli-hubungan')?.value;
+        if (!nama || !hubungan) {
+            ahliWarisValid = false;
+        }
+    });
+    if (!ahliWarisValid) {
+        alert('⚠️ Data Ahli Waris belum lengkap. Isi minimal Nama dan Hubungan Keluarga untuk setiap ahli waris.');
+        return;
+    }
+}
+
+
+            // Ambil data pemohon
+            const formData = {
+                nik, noKK, nama,
+                jenis_kelamin: document.getElementById('jenisKelaminPemohon').value,
+                status_perkawinan: document.getElementById('statusPerkawinanPemohon').value,
+                tempatLahirPemohon: document.getElementById('tempatLahirPemohon').value,
+                tanggalLahirPemohon: document.getElementById('tanggalLahirPemohon').value,
+                dusun,
+                rt: document.getElementById('rt').value,
+                rw: document.getElementById('rw').value,
+                alamatLengkap: `Dusun ${dusun}, RT ${document.getElementById('rt').value || '-'}, RW ${document.getElementById('rw').value || '-'}, Desa Susukan, Kecamatan Susukan, Kabupaten Cirebon`,
+                pekerjaanPemohon: document.getElementById('pekerjaanPemohon').value,
+                noHp,
+                jenisSurat: jenisSuratKode,
+                pengambilan,
+                alamatAntar: pengambilan === 'antar' ? alamatAntar : '',
+                tanggalPermohonan: new Date().toISOString(),
+                status: 'menunggu'
+            };
+
+            // Ambil field tambahan dari dynamic form
+const surat = daftarSurat.find(s => s.kode === jenisSuratKode);
+if (surat && surat.fields) {
+    for (const field of surat.fields) {
+        if (field.type === 'dynamic_array') {
+            // Khusus untuk field array dinamis (ahli waris, pengikut, KKS)
+            if (field.name === 'ahli_waris_list') {
+                formData[field.name] = JSON.stringify(getAhliWarisData());
+            } else if (field.name === 'pengikut_list') {
+                formData[field.name] = JSON.stringify(getPengikutData());
+            } else if (field.name === 'kks_anggota_list') {
+                formData[field.name] = JSON.stringify(getKKSData());
+            }
+        } else {
+            const element = document.getElementById(field.name);
+            if (element) {
+                formData[field.name] = element.value;
+            }
+        }
+    }
+}
+            // ============================================
+            // KIRIM KE GOOGLE SHEETS VIA GAS
+            // ============================================
+            const submitBtn = document.querySelector('.btn-submit');
+            const originalBtnText = submitBtn.innerHTML;
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '⌛ Mengirim ke Cloud...';
+
+            console.log('Mengirim data:', formData);
+
+            fetch(CONFIG_GAS_URL, {
+                method: 'POST',
+                mode: 'no-cors', // Penting untuk GAS doPost
+                cache: 'no-cache',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData)
+            })
+            .then(() => {
+                showMessage('✅ Permohonan terkirim ke Cloud! Petugas desa akan segera memproses.');
+                document.getElementById('suratForm').reset();
+                if (typeof updateKKSVisibility === 'function') updateKKSVisibility();
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showMessage('❌ Gagal mengirim: ' + error.message);
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Surat Izin Keramaian</title>
+    <style>
+        @page { size: F4; margin: 8mm 20mm 15mm 20mm; }
+        body { font-family: Arial, Helvetica, sans-serif; margin: 0; padding: 0; font-size: 12pt; line-height: 1.4; }
+        .kop { text-align: center; margin-bottom: 10px; margin-top: 0; }
+        .kop-container { display: flex; align-items: center; justify-content: flex-start; gap: 15px; flex-wrap: wrap; }
+        .logo { width: 100px; height: auto; }
+        .kop-text { text-align: center; flex: 1; }
+        .kop-text h1 { font-size: 12pt; margin: 0; }
+        .kop-text h2 { font-size: 14pt; margin: 2px 0; }
+        .kop-text p { margin: 1px 0; font-size: 9pt; }
+        .garis { border-bottom: 2px solid black; margin: 5px 0; }
+        .judul { text-align: center; font-size: 14pt; font-weight: bold; margin: 15px 0 8px 0; text-decoration: underline; }
+        .nomor { text-align: center; margin-bottom: 15px; font-size: 11pt; }
+        .isi { margin-top: 10px; text-align: justify; }
+        .ttd-container { margin-top: 30px; }
+        .ttd-row { display: flex; justify-content: space-between; }
+        .ttd-col { text-align: center; width: 48%; }
+        .ttd-tanggal-row { text-align: center; margin-bottom: 30px; }
+        .ttd-jabatan { font-weight: bold; text-decoration: underline; margin-bottom: 80px; }
+        .ttd-nama-row { margin-bottom: 40px; }
+        .ttd-garis { border-top: 1px solid black; width: 80%; margin: 0 auto; }
+        .ttd-jabatan-bawah { font-weight: bold; margin-bottom: 80px; }
+        .ttd-garis-bawah { border-top: 1px solid black; width: 80%; margin: 0 auto 5px auto; }
+        .ttd-stempel { font-size: 9pt; font-style: italic; }
+        @media print { body { margin: 0; padding: 0; } }
+    </style>
+</head>
+<body>
+    <div class="kop"><div class="kop-container"><img src="logo-desa.png" alt="Logo Desa Susukan" class="logo"><div class="kop-text"><h1>PEMERINTAH KABUPATEN CIREBON</h1><h2>KECAMATAN SUSUKAN</h2><h2>DESA SUSUKAN</h2><p>Jl. Ki Bagus Rangin No.01 | Email: susukanyaman01@gmail.com | Kode Pos 45166</p></div></div></div><div class="garis"></div>
+    <div class="judul">SURAT PENGANTAR KETERANGAN IZIN RAME-RAME</div>
+    <div class="nomor">Nomor : 400.10.2.2/{nomor_surat} -TUM</div>
+    <div class="isi">
+    <style>
+        /* Specific adjustments to fit 1 page for SIK */
+        .isi p { margin: 3px 0; }
+        .ketentuan-list { margin: 3px 0 3px 15px; padding-left: 15px; font-size: 11pt; text-align: justify; }
+        .ketentuan-list li { margin-bottom: 1px; }
+        .label-col { width: 170px; }
+        .ttd-container { margin-top: 10px; }
+        .ttd-tanggal-row { text-align: right; margin-bottom: 20px; margin-right: 50px; font-size: 11pt; }
+        .ttd-jabatan { font-weight: bold; margin-bottom: 52px; text-align: center; font-size: 11pt; text-decoration: underline; }
+        .ttd-jabatan-bawah { font-weight: bold; margin-bottom: 52px; text-align: center; margin-top: 8px; font-size: 11pt; }
+        .kuwu-nama { font-weight: bold; text-decoration: underline; text-align: center; font-size: 11pt; }
+    </style>
+    <div class="isi">
+        <p>Pemerintah Desa Susukan Kabupaten Cirebon dalam rangka memenuhi permohonan ijin keramaian dari :</p>
+        <table><tr><td class="label-col">Nama</td><td class="value-col">: {nama_pemohon}</td></tr><tr><td class="label-col">Tgl. Lahir / Umur</td><td class="value-col">: {tanggal_lahir_pemohon}</td></tr><tr><td class="label-col">Jenis Kelamin</td><td class="value-col">: {jenis_kelamin_pemohon}</td></tr><tr><td class="label-col">Pekerjaan</td><td class="value-col">: {pekerjaan_pemohon}</td></tr><tr><td class="label-col">Status Perkawinan</td><td class="value-col">: {status_perkawinan}</td></tr><tr><td class="label-col">Alamat</td><td class="value-col">: Dusun {dusun} RT.{rt} / RW.{rw}, Desa Susukan</td></tr></table>
+        <br>
+        <table><tr><td class="label-col">Mengadakan</td><td class="value-col">: <strong>{jenis_acara}</strong></td></tr><tr><td class="label-col">Hari / Tanggal</td><td class="value-col">: {hari_acara}, {tanggal_acara}</td></tr><tr><td class="label-col">Waktu</td><td class="value-col">: {waktu_acara} WIB</td></tr><tr><td class="label-col">Tempat</td><td class="value-col">: {tempat_acara}</td></tr></table>
+        <br>
+        <p>Dengan ini menerangkan bahwa tidak keberatan atas permohonan yang bersangkutan dengan ketentuan sebagai berikut :</p>
+        <ol class="ketentuan-list">
+            <li>Pada waktu pelaksanaan harus sanggup menjaga ketentraman dan ketertiban dalam pelaksanaanya baik hubungan dengan tetangga serta waktu ibadat dalam menciptakan kerukunan hidup beragama maupun kebersihan setelah pelaksanaan.</li>
+            <li>Pada waktu pelaksanaan tidak dibenarkan/dilarang melakukan hal-hal yang bertentangan dengan ketentuan yang berlaku dan adat istiadat.</li>
+            <li>Apabila terjadi penyimpangan dan / pelanggaran ketentuan dalam Surat Izin, Petugas Kepolisian dapat membubarkan/menghentikan atau mengambil tindakan lain berdasarkan ketentuan hukum yang berlaku.</li>
+            <li>Bertanggungjawab/bersedia ganti rugi apabila ada masalah kerusakan harta, benda.</li>
+            <li>Sanggup dan berkewajiban untuk menghentikan atau membubarkan kegiatan apabila terjadi penyimpangan dan pelanggaran terhadap ketentuan peraturan perundang-undangan atau adanya gejolak akan timbulnya keributan massa.</li>
+        </ol>
+    </div>
+    <div class="ttd-container">
+        <div class="ttd-tanggal-row">Susukan, {tanggal_surat}</div>
+        <div class="ttd-row">
+            <div class="ttd-col"><div class="ttd-jabatan">CAMAT SUSUKAN</div><div class="ttd-garis"></div></div>
+            <div class="ttd-col"><div class="ttd-jabatan">KUWU SUSUKAN</div><div class="kuwu-nama">SAEFUDIN ADIANSYAH, SE</div></div>
+        </div>
+        <div class="ttd-row" style="margin-top: 10px;">
+            <div class="ttd-col"><div class="ttd-jabatan-bawah">POLSEK SUSUKAN</div><div class="ttd-garis-bawah"></div></div>
+            <div class="ttd-col"><div class="ttd-jabatan-bawah">KORAMIL SUSUKAN</div><div class="ttd-garis-bawah"></div></div>
+        </div>
+    </div>
+</body>
+</html>

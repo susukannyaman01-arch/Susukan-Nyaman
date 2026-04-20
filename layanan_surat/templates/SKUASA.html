@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Surat Kuasa</title>
+    <style>
+        @page {
+            size: F4;
+            margin: 8mm 20mm 15mm 20mm;
+        }
+        
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+            font-size: 12pt;
+            line-height: 1.4;
+        }
+        
+        .judul {
+            text-align: center;
+            font-size: 14pt;
+            font-weight: bold;
+            margin: 15px 0 20px 0;
+            text-decoration: underline;
+        }
+        
+        .isi {
+            margin-top: 10px;
+            text-align: justify;
+        }
+        
+        /* TABEL DATA DIRI */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 8px 0;
+        }
+        
+        .data-table tr {
+            vertical-align: top;
+        }
+        
+        .data-table td {
+            padding: 4px 0;
+            border: none;
+        }
+        
+        .label-col {
+            width: 180px;
+            text-align: left;
+            vertical-align: top;
+        }
+        
+        .value-col {
+            text-align: left;
+            vertical-align: top;
+        }
+        
+        /* TTD - POSISI DI KOLOM KE-3 */
+        .ttd {
+            margin-top: 40px;
+            width: 100%;
+        }
+        
+        .ttd-content {
+            margin-left: 66%;
+            text-align: left;
+        }
+        
+        .ttd-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .ttd-col {
+            text-align: center;
+            width: 45%;
+        }
+        
+        .ttd-tanggal {
+            margin-bottom: 5px;
+        }
+        
+        .ttd-jabatan {
+            margin-top: 0;
+            margin-bottom: 50px;
+            font-weight: bold;
+        }
+        
+        .ttd-nama {
+            margin-top: 0;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+        
+        .ttd-garis {
+            margin-top: 50px;
+            margin-bottom: 5px;
+            border-top: 1px solid black;
+            width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        @media print {
+            body {
+                margin: 0;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="judul">SURAT KUASA</div>
+
+    <div class="isi">
+        <p>Yang bertanda tangan di bawah ini :</p>
+
+        <table class="data-table">
+            <tr>
+                <td class="label-col">Nama</td>
+                <td class="value-col">: {nama_pemohon}</td>
+            </tr>
+            <tr>
+                <td class="label-col">NIK</td>
+                <td class="value-col">: {nik}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Tempat, Tanggal Lahir</td>
+                <td class="value-col">: {tempat_lahir_pemohon}, {tanggal_lahir_pemohon}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Pekerjaan</td>
+                <td class="value-col">: {pekerjaan_pemohon}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Alamat</td>
+                <td class="value-col">: Dusun {dusun} RT.{rt} / RW.{rw}, Desa Susukan, Kecamatan Susukan, Kabupaten Cirebon</td>
+            </tr>
+        </table>
+
+        <p>Selanjutnya disebut sebagai <strong>PEMBERI KUASA</strong>, dengan ini memberikan kuasa kepada :</p>
+
+        <table class="data-table">
+            <tr>
+                <td class="label-col">Nama</td>
+                <td class="value-col">: {nama_penerima_kuasa}</td>
+            </tr>
+            <tr>
+                <td class="label-col">NIK</td>
+                <td class="value-col">: {nik_penerima_kuasa}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Alamat</td>
+                <td class="value-col">: {alamat_penerima_kuasa}</td>
+            </tr>
+        </table>
+
+        <p>Selanjutnya disebut sebagai <strong>PENERIMA KUASA</strong>, untuk dan atas nama PEMBERI KUASA melakukan hal-hal sebagai berikut :</p>
+
+        <p style="margin: 15px 0; padding-left: 20px;"><strong>{urusan_kuasa}</strong></p>
+
+        <p>Demikian Surat Kuasa ini dibuat untuk dipergunakan sebagaimana mestinya.</p>
+    </div>
+
+    <!-- TTD -->
+    <div class="ttd">
+        <div class="ttd-content">
+            <div class="ttd-tanggal">Susukan, {tanggal_surat}</div>
+            <div class="ttd-jabatan">PEMBERI KUASA</div>
+            <div class="ttd-nama">{nama_pemohon}</div>
+        </div>
+    </div>
+</body>
+</html>

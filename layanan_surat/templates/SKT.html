@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Surat Keterangan Kepemilikan Tanah</title>
+    <style>
+        @page { size: F4; margin: 8mm 20mm 15mm 20mm; }
+        body { font-family: Arial, Helvetica, sans-serif; margin: 0; padding: 0; font-size: 11pt; line-height: 1.3; }
+        .kop { text-align: center; margin-bottom: 8px; margin-top: 0; }
+        .kop-container { display: flex; align-items: center; justify-content: flex-start; gap: 12px; flex-wrap: wrap; }
+        .logo { width: 90px; height: auto; }
+        .kop-text { text-align: center; flex: 1; }
+        .kop-text h1 { font-size: 11pt; margin: 0; }
+        .kop-text h2 { font-size: 13pt; margin: 2px 0; }
+        .kop-text p { margin: 1px 0; font-size: 9pt; }
+        .garis { border-bottom: 1.5px solid black; margin: 4px 0; }
+        .judul { text-align: center; font-size: 13pt; font-weight: bold; margin: 12px 0 6px 0; text-decoration: underline; }
+        .nomor { text-align: center; margin-bottom: 12px; font-size: 10pt; }
+        .isi { margin-top: 8px; text-align: justify; }
+        .ttd { margin-top: 35px; width: 100%; }
+        .ttd-content { margin-left: 66%; text-align: left; }
+        .ttd-tanggal { margin-bottom: 4px; }
+        .ttd-jabatan { margin-top: 0; margin-bottom: 80px; font-weight: bold; }
+        .ttd-nama { margin-top: 0; font-weight: bold; text-decoration: underline; }
+        
+        /* TABEL UNTUK MERAPIKAN TITIK DUA */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 5px 0;
+        }
+        .data-table tr {
+            vertical-align: top;
+        }
+        .data-table td {
+            padding: 3px 0;
+            border: none;
+        }
+        .label-col {
+            width: 160px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .value-col {
+            text-align: left;
+            vertical-align: top;
+        }
+        
+        .angka {
+            margin-left: 20px;
+            margin-top: 8px;
+            margin-bottom: 8px;
+            padding-left: 10px;
+        }
+        .angka li {
+            margin: 3px 0;
+        }
+        
+        @media print { body { margin: 0; padding: 0; } }
+    </style>
+</head>
+<body>
+    <div class="kop">
+        <div class="kop-container">
+            <img src="logo-desa.png" alt="Logo Desa Susukan" class="logo">
+            <div class="kop-text">
+                <h1>PEMERINTAH KABUPATEN CIREBON</h1>
+                <h2>KECAMATAN SUSUKAN</h2>
+                <h2>DESA SUSUKAN</h2>
+                <p>Jl. Ki Bagus Rangin No.01 | Email: susukanyaman01@gmail.com | Kode Pos 45166</p>
+            </div>
+        </div>
+    </div>
+    <div class="garis"></div>
+
+    <div class="judul">SURAT KETERANGAN KEPEMILIKAN TANAH</div>
+    <div class="nomor">Nomor : 400.10.2.2/{nomor_surat} -TUM</div>
+
+    <div class="isi">
+        <p>Yang bertandatangan dibawah ini Kuwu Susukan Kecamatan Susukan Kabupaten Cirebon Provinsi Jawa Barat, dengan ini menerangkan bahwa :</p>
+
+        <table class="data-table">
+            <tr><td class="label-col">Nama Pemilik</td><td class="value-col">: {nama_pemilik}</td></tr>
+            <tr><td class="label-col">Tempat, Tanggal Lahir</td><td class="value-col">: {tempat_lahir}, {tanggal_lahir}</td></tr>
+            <tr><td class="label-col">Jenis Kelamin</td><td class="value-col">: {jenis_kelamin}</td></tr>
+            <tr><td class="label-col">Pekerjaan</td><td class="value-col">: {pekerjaan}</td></tr>
+            <tr><td class="label-col">Alamat</td><td class="value-col">: {alamat}, Desa Susukan, Kecamatan Susukan, Kabupaten Cirebon</td></tr>
+        </table>
+
+        <p>Adalah benar-benar penduduk Desa Susukan yang memiliki/menguasai tanah/lahan :</p>
+
+        <table class="data-table">
+            <tr><td class="label-col">Jenis Tanah</td><td class="value-col">: {jenis_tanah}</td></tr>
+            <tr><td class="label-col">Atas Nama</td><td class="value-col">: {atas_nama}</td></tr>
+            <tr><td class="label-col">Bukti Kepemilikan</td><td class="value-col">: {bukti_kepemilikan} No. {nomor_bukti}</td></tr>
+            <tr><td class="label-col">Luas Tanah</td><td class="value-col">: {luas_tanah} M2</td></tr>
+        </table>
+
+        <p>Dengan batas-batas :</p>
+
+        <table class="data-table">
+            <tr><td class="label-col">Sebelah Utara</td><td class="value-col">: {batas_utara}</td></tr>
+            <tr><td class="label-col">Sebelah Timur</td><td class="value-col">: {batas_timur}</td></tr>
+            <tr><td class="label-col">Sebelah Selatan</td><td class="value-col">: {batas_selatan}</td></tr>
+            <tr><td class="label-col">Sebelah Barat</td><td class="value-col">: {batas_barat}</td></tr>
+        </table>
+
+        <ol class="angka">
+            <li>Tanah tersebut benar-benar MILIK yang bersangkutan dan tidak dalam keadaan sengketa.</li>
+            <li>Tanah tersebut berasal dari <strong>{asal_tanah}</strong> dan sampai dengan sekarang <strong>{status_bpn}</strong>.</li>
+            <li>Bukti pendukung kepemilikan sementara ini berupa <strong>{bukti_pendukung}</strong>.</li>
+        </ol>
+
+        <p>Keterangan ini diberikan untuk keperluan : <strong>{keperluan}</strong></p>
+
+        <p>Demikian surat ini dibuat, untuk dipergunakan sebagaimana mestinya.</p>
+    </div>
+
+    <div class="ttd">
+        <div class="ttd-content">
+            <div class="ttd-tanggal">Susukan, {tanggal_surat}</div>
+            <div class="ttd-jabatan">KUWU SUSUKAN</div>
+            <div class="ttd-nama">SAEFUDIN ADIANSYAH, SE</div>
+        </div>
+    </div>
+</body>
+</html>

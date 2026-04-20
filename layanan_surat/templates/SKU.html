@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Surat Keterangan Usaha</title>
+    <style>
+        @page {
+            size: F4;
+            margin: 8mm 20mm 15mm 20mm;
+        }
+        
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+            font-size: 12pt;
+            line-height: 1.4;
+        }
+        
+        .kop {
+            text-align: center;
+            margin-bottom: 10px;
+            margin-top: 0;
+        }
+        
+        .kop-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            width: 65px;
+            height: auto;
+        }
+        
+        .kop-text h1 {
+            font-size: 12pt;
+            margin: 0;
+        }
+        
+        .kop-text h2 {
+            font-size: 14pt;
+            margin: 2px 0;
+        }
+        
+        .kop-text p {
+            margin: 1px 0;
+            font-size: 9pt;
+        }
+        
+        .garis {
+            border-bottom: 2px solid black;
+            margin: 5px 0;
+        }
+        
+        .judul {
+            text-align: center;
+            font-size: 14pt;
+            font-weight: bold;
+            margin: 15px 0 8px 0;
+            text-decoration: underline;
+        }
+        
+        .nomor {
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 11pt;
+        }
+        
+        .isi {
+            margin-top: 10px;
+            text-align: justify;
+        }
+        
+        /* TTD - POSISI DI KOLOM KE-3 */
+        .ttd {
+            margin-top: 40px;
+            width: 100%;
+        }
+        
+        .ttd-content {
+            margin-left: 66%;
+            text-align: left;
+        }
+        
+        .ttd-tanggal {
+            margin-bottom: 5px;  /* 1 spasi ke KEPALA DESA */
+        }
+        
+        .ttd-jabatan {
+            margin-top: 0;
+            margin-bottom: 90px;  /* jarak 90px ke nama */
+            font-weight: bold;
+        }
+        
+        .ttd-nama {
+            margin-top: 0;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 8px 0;
+        }
+        
+        td {
+            padding: 4px 0;
+            vertical-align: top;
+        }
+        
+        .label-col {
+            width: 160px;
+            text-align: left;
+            vertical-align: top;
+        }
+        
+        .value-col {
+            text-align: left;
+            vertical-align: top;
+        }
+        
+        @media print {
+            body {
+                margin: 0;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="kop">
+        <div class="kop-container">
+            <img src="logo-desa.png" alt="Logo Desa Susukan" class="logo">
+            <div class="kop-text">
+                <h1>PEMERINTAH KABUPATEN CIREBON</h1>
+                <h2>KECAMATAN SUSUKAN</h2>
+                <h2>DESA SUSUKAN</h2>
+                <p>Jl. Ki Bagus Rangin No.01 | Email: susukanyaman01@gmail.com | Kode Pos 45166</p>
+            </div>
+        </div>
+    </div>
+    <div class="garis"></div>
+
+    <div class="judul">SURAT KETERANGAN USAHA</div>
+    <div class="nomor">Nomor : 400.10.2.2/{nomor_surat} -TUM</div>
+
+    <div class="isi">
+        <p>Yang bertandatangan dibawah ini Kuwu Susukan Kecamatan Susukan Kabupaten Cirebon Provinsi Jawa Barat, dengan ini menerangkan bahwa :</p>
+
+        <table class="data-table">
+            <tr>
+                <td class="label-col">Nama</td>
+                <td class="value-col">: {nama_pemohon}</td>
+            </tr>
+            <tr>
+                <td class="label-col">NIK</td>
+                <td class="value-col">: {nik}</td>
+            </tr>
+            <tr>
+                <td class="label-col">No. KK</td>
+                <td class="value-col">: {no_kk}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Tempat, Tanggal Lahir</td>
+                <td class="value-col">: {tempat_lahir_pemohon}, {tanggal_lahir_pemohon}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Jenis Kelamin</td>
+                <td class="value-col">: {jenis_kelamin_pemohon}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Alamat</td>
+                <td class="value-col">: Dusun {dusun} RT.{rt} / RW.{rw}, Desa Susukan, Kecamatan Susukan, Kabupaten Cirebon</td>
+            </tr>
+        </table>
+
+        <p>Orang tersebut diatas mempunyai usaha :</p>
+
+        <table class="data-table">
+            <tr>
+                <td class="label-col">Nama Usaha</td>
+                <td class="value-col">: {nama_usaha}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Jenis Usaha</td>
+                <td class="value-col">: {jenis_usaha}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Alamat Usaha</td>
+                <td class="value-col">: {alamat_usaha}</td>
+            </tr>
+            <tr>
+                <td class="label-col">Sejak Tahun</td>
+                <td class="value-col">: {sejak_tahun}</td>
+            </tr>
+        </table>
+
+        <p>Surat keterangan ini dibuat untuk keperluan : <strong>{keperluan_usaha}</strong></p>
+
+        <p>Demikian Surat Keterangan Usaha ini dibuat dengan sebenarnya dan untuk dipergunakan sebagaimana mestinya.</p>
+    </div>
+
+    <!-- TTD - POSISI DI KOLOM KE-3 -->
+    <div class="ttd">
+        <div class="ttd-content">
+            <div class="ttd-tanggal">Susukan, {tanggal_surat}</div>
+            <div class="ttd-jabatan">KUWU SUSUKAN</div>
+            <div class="ttd-nama">SAEFUDIN ADIANSYAH, SE</div>
+        </div>
+    </div>
+</body>
+</html>
